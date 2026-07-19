@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shuchi Saxena | Robot Software Developer</title>
+  <meta name="description" content="Shuchi Saxena - Robot Software Developer at IIT Patna. Autonomous navigation, SLAM, control and soft robotics." />
+  <meta property="og:title" content="Shuchi Saxena - Robot Software Developer" />
+  <meta property="og:description" content="Robotics Engineer building autonomous systems, SLAM, control and soft robots." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/shuchi.png" />
+  <link rel="icon" href="assets/shuchi.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=39" />
+</head>
+<body>
+
+<!---------------------------Navigation Toolbar --------------------->
+  <header class="nav" id="nav">
+    <a href="index.html" class="nav__brand">Shuchi Saxena<span class="nav__brand-dot">.</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="pages/projects.html">Projects</a>
+      <a href="pages/experience.html">Experience</a>
+      <a href="pages/blogs.html">Blogs</a>
+      <a href="pages/about.html">About</a>
+    </nav>
+    <a href="#contact" class="btn btn--ghost nav__cta">Get In Touch</a>
+    <button class="nav__burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="pages/projects.html">Projects</a>
+    <a href="pages/experience.html">Experience</a>
+    <a href="pages/blogs.html">Blogs</a>
+    <a href="pages/about.html">About</a>
+    <a href="#contact" class="btn btn--ghost">Get In Touch</a>
+  </div>
+
+  <main id="top">
+
+    <!------------------ Title Page ----------------->
+    <section class="hero">
+      <svg class="hero__watermark" viewBox="-2 -92 579.2 93" aria-hidden="true" focusable="false">
+        <text x="0" y="0">Shuchi Saxena</text>
+      </svg>
+      <div class="hero__equations" aria-hidden="true">
+        <span style="top:5%;left:6%;transform:rotate(-5deg)">∇·u = 0</span>
+        <span style="top:12%;left:33%;transform:rotate(3deg)">ρ(∂u/∂t + u·∇u) = −∇p + μ∇²u + f</span>
+        <span style="top:21%;left:63%;transform:rotate(-3deg)">∂T/∂t + u·∇T = α∇²T</span>
+        <span style="top:27%;left:13%;transform:rotate(6deg)">ω = ∇×u</span>
+        <span style="top:35%;left:79%;transform:rotate(-2deg)">C = uΔt/Δx</span>
+        <span style="top:8%;left:75%;transform:rotate(4deg)">Re = ρuL/μ</span>
+        <span style="top:45%;left:21%;transform:rotate(-3deg)">bel(xₜ) = η · p(zₜ|xₜ) ∫ p(xₜ|uₜ, xₜ₋₁) bel(xₜ₋₁) dxₜ₋₁</span>
+        <span style="top:53%;left:47%;transform:rotate(2deg)">p(xₜ|z₁:ₜ) ∝ p(zₜ|xₜ) ∫ p(xₜ|xₜ₋₁,uₜ) p(xₜ₋₁|z₁:ₜ₋₁) dxₜ₋₁</span>
+        <span style="top:61%;left:6%;transform:rotate(-5deg)">Kₜ = Pₜ Hᵀ (H Pₜ Hᵀ + R)⁻¹</span>
+        <span style="top:69%;left:69%;transform:rotate(3deg)">xₜ = g(uₜ, xₜ₋₁) + εₜ</span>
+        <span style="top:77%;left:29%;transform:rotate(-4deg)">zₜ = h(xₜ) + δₜ</span>
+        <span style="top:85%;left:59%;transform:rotate(5deg)">Pₜ = (I − Kₜ Hₜ) Pₜ⁻</span>
+        <span style="top:92%;left:11%;transform:rotate(-2deg)">∂k/∂t + u·∇k = P − ε + ∇·((ν + νₜ/σₖ)∇k)</span>
+        <span style="top:40%;left:51%;transform:rotate(6deg)">μ(∇u + ∇uᵀ) = τ</span>
+        <span style="top:64%;left:82%;transform:rotate(-4deg)">∮ ρu·dA = 0</span>
+        <span style="top:88%;left:3%;transform:rotate(2deg)">p(x₀:ₜ|z₁:ₜ) ∝ p(x₀) ∏ p(xₖ|xₖ₋₁) p(zₖ|xₖ)</span>
+      </div>
+      <div class="hero__stage">
+        <figure class="hero__media">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <div class="pcard__photo"><img src="assets/shuchi-card.png" alt="Portrait of Shuchi Saxena" /></div>
+              <div class="pcard__footer"><em>A Mechanical Engineer Graduate from</em><br /><strong class="pcard__cpi">Indian Institute of Technology Patna</strong></div>
+            </div>
+            <div class="pcard__face pcard__back">
+              <img class="pcard__photo-collage" src="assets/collage/photo-collage.png" alt="Shuchi Saxena" />
+            </div>
+          </div>
+        </figure>
+
+        <div class="hero__intro">
+          <div class="avail">
+            <a href="#contact" class="avail__main"><span class="dot"></span> Available for opportunities</a>
+            <a href="assets/Shuchi-Saxena_Resume.pdf" target="_blank" rel="noopener" class="avail__cv">Download Resume</a>
+          </div>
+
+          <h1 class="hero__name">Shuchi Saxena</h1>
+
+          <p class="hero__role">
+            <span class="visually-hidden">Robot Software Engineer</span>
+            <span class="role-rotate" aria-hidden="true">
+              <span class="role-rotate__item">Robot Software Engineer</span>
+              <span class="role-rotate__item">Every single day now brings me hunger for knowledge</span>
+            </span>
+          </p>
+
+          <ol class="track" aria-label="Experience and achievements timeline">
+            <li class="track__node">
+              <span class="track__year">2024</span>
+              <span class="track__rail"><span class="track__dot"></span></span>
+              <h2 class="track__title">Research Publication</h2>
+              <p class="track__org">American Society of Mechanical Engineers, Washington DC, USA</p>
+            </li>
+
+            <li class="track__node">
+              <span class="track__year">2025</span>
+              <span class="track__rail"><span class="track__dot"></span></span>
+              <h2 class="track__title">Summer Intern in the Soft Robotics</h2>
+              <p class="track__org">Max Planck Institute for Intelligent Systems, Stuttgart, Germany</p>
+            </li>
+
+            <li class="track__node">
+              <span class="track__year">2025</span>
+              <span class="track__rail"><span class="track__dot"></span></span>
+              <h2 class="track__title">Lead Silver Winning Team of IIT Patna</h2>
+              <p class="track__org">Inter-IIT Tech Meet in the problem statement by LAT Aerospace</p>
+            </li>
+
+            <li class="track__node track__node--now">
+              <span class="track__year">2026 — Present</span>
+              <span class="track__rail"><span class="track__dot"></span></span>
+              <h2 class="track__title">Robot Software Intern</h2>
+              <p class="track__org">Delhivery Ltd.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!------------------ Featured showcase — auto-scrolling preview cards ----------------->
+    <section class="showcase" aria-label="Featured work and links">
+      <div class="showcase__head">
+        <h2 class="showcase__title">Publications<span class="hero__accent-dot" style="color:var(--accent)">.</span></h2>
+        <div class="showcase__controls">
+          <button class="showcase__arrow" id="showPrev" type="button" aria-label="Previous card">&larr;</button>
+          <button class="showcase__arrow" id="showNext" type="button" aria-label="Next card">&rarr;</button>
+        </div>
+      </div>
+
+      <div class="showcase__viewport" id="showcaseViewport">
+        <ul class="showcase__track" id="showcaseTrack">
+          <!-- EDIT CARDS HERE. Copy a .showcase__card <li> to add more. Drop a screenshot at the img src to replace the placeholder. -->
+
+          <li class="showcase__card">
+            <a class="showcase__link" href="https://doi.org/10.1115/DETC2024-143664" target="_blank" rel="noopener">
+              <div class="showcase__frame">
+                <div class="showcase__chrome">
+                  <span class="showcase__dot"></span><span class="showcase__dot"></span><span class="showcase__dot"></span>
+                  <span class="showcase__addr">doi.org/10.1115/DETC2024-143664</span>
+                </div>
+                <div class="showcase__shot showcase__shot--logo">
+                  <img src="assets/asme-logo.png" alt="ASME — American Society of Mechanical Engineers" loading="lazy" />
+                </div>
+              </div>
+              <div class="showcase__meta">
+                <span class="showcase__tag">American Society of Mechanical Engineers 2024</span>
+                <h3 class="showcase__name">An Underwater Gliding Robot Using an Origami-Inspired Buoyancy Regulator</h3>
+                <p class="showcase__desc">48th Mechanisms &amp; AMSME Conference — Ojha, Saxena, Thakur.</p>
+                <span class="showcase__visit">Read the paper &#8599;</span>
+              </div>
+            </a>
+          </li>
+
+          <li class="showcase__card showcase__card--soon">
+            <div class="showcase__soon">
+              <span class="showcase__soon-badge">Coming soon</span>
+              <p class="showcase__soon-text">Surprise loading<br />in a few days</p>
+              <span class="showcase__soon-dots"><i></i><i></i><i></i></span>
+            </div>
+          </li>
+
+          <li class="showcase__card showcase__card--soon">
+            <div class="showcase__soon">
+              <span class="showcase__soon-badge">Coming soon</span>
+              <p class="showcase__soon-text">Surprise loading<br />in a few days</p>
+              <span class="showcase__soon-dots"><i></i><i></i><i></i></span>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-------------------------------Contact----------------------------------- -->
+    <section class="contact" id="contact">
+      <ul class="skills-float" aria-label="Focus areas">
+        <li class="skill-node">Soft Robotics<span class="skill-tree" aria-hidden="true">
+            <svg class="skill-tree__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <g class="skill-tree__edges">
+                <line x1="50" y1="94" x2="18" y2="44" />
+                <line x1="50" y1="94" x2="50" y2="44" />
+                <line x1="50" y1="94" x2="82" y2="44" />
+              </g>
+            </svg>
+            <span class="skill-tree__child" style="left:18%">Mathematical Modelling</span>
+            <span class="skill-tree__child" style="left:50%">Structural Analysis</span>
+            <span class="skill-tree__child" style="left:82%">Two-Way FSI</span>
+          </span></li>
+        <li class="skill-node">Computational Fluid Dynamics<span class="skill-tree" aria-hidden="true">
+            <svg class="skill-tree__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <g class="skill-tree__edges">
+                <line x1="50" y1="94" x2="30" y2="44" />
+                <line x1="50" y1="94" x2="70" y2="44" />
+              </g>
+            </svg>
+            <span class="skill-tree__child" style="left:30%">Ansys Fluent</span>
+            <span class="skill-tree__child" style="left:70%">OpenFOAM</span>
+          </span></li>
+        <li class="skill-node">Finite Element Analysis<span class="skill-tree" aria-hidden="true">
+            <svg class="skill-tree__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <g class="skill-tree__edges">
+                <line x1="50" y1="94" x2="30" y2="44" />
+                <line x1="50" y1="94" x2="70" y2="44" />
+              </g>
+            </svg>
+            <span class="skill-tree__child" style="left:30%">ANSYS Mechanical</span>
+            <span class="skill-tree__child" style="left:70%">OpenFOAM</span>
+          </span></li>
+        <li class="skill-node skill-node--nav">Autonomous Navigation<span class="navtree" aria-hidden="true">
+            <svg class="navtree__svg navtree__svg--a" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <line x1="50" y1="95" x2="28" y2="60" />
+              <line x1="50" y1="95" x2="72" y2="60" />
+            </svg>
+            <svg class="navtree__svg navtree__svg--b" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <line x1="28" y1="60" x2="8"  y2="26" />
+              <line x1="28" y1="60" x2="24" y2="26" />
+              <line x1="28" y1="60" x2="40" y2="26" />
+              <line x1="72" y1="60" x2="60" y2="26" />
+              <line x1="72" y1="60" x2="76" y2="26" />
+              <line x1="72" y1="60" x2="92" y2="26" />
+            </svg>
+            <span class="navtree__node navtree__node--mid" style="left:28%">Planners</span>
+            <span class="navtree__node navtree__node--mid" style="left:72%">Controllers</span>
+            <span class="navtree__node navtree__node--leaf" style="left:8%">Hybrid A*</span>
+            <span class="navtree__node navtree__node--leaf" style="left:24%">Dijkstra</span>
+            <span class="navtree__node navtree__node--leaf" style="left:40%">Route Graph</span>
+            <span class="navtree__node navtree__node--leaf" style="left:60%">Model Predictive Path Integral</span>
+            <span class="navtree__node navtree__node--leaf" style="left:76%">Regulated Pure Pursuit (RPP)</span>
+            <span class="navtree__node navtree__node--leaf" style="left:92%">Model Predictive Control (MPC)</span>
+          </span></li>
+        <li class="skill-node">Simultaneous Localisation and Mapping<span class="skill-tree" aria-hidden="true">
+            <svg class="skill-tree__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <g class="skill-tree__edges">
+                <line x1="50" y1="94" x2="18" y2="44" />
+                <line x1="50" y1="94" x2="50" y2="44" />
+                <line x1="50" y1="94" x2="82" y2="44" />
+              </g>
+            </svg>
+            <span class="skill-tree__child" style="left:18%">Bayesian Filter</span>
+            <span class="skill-tree__child" style="left:50%">RTAB-Map</span>
+            <span class="skill-tree__child" style="left:82%">ORB-SLAM</span>
+          </span></li>
+        <li>Motion Planning</li>
+      </ul>
+      <h2 class="contact__title reveal">Programming which has something <br /><span class="contact__accent">to do with physics</span>.</h2>
+      <div class="contact__links reveal">
+        <a class="social" href="https://www.linkedin.com/in/shuchisaxena" target="_blank" rel="noopener">
+          <svg class="social__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg><span>LinkedIn</span>
+        </a>
+        <a class="social" href="https://github.com/iShuchi" target="_blank" rel="noopener">
+          <svg class="social__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg><span>GitHub</span>
+        </a>
+        <a class="social" href="mailto:shuchi.professional@gmail.com">
+          <svg class="social__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" /></svg><span>Email</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!------------------------ FOOTER ------------------->
+  <footer class="footer">
+    <div class="footer__row">
+      <span class="footer__name">Shuchi Saxena<span class="nav__brand-dot">.</span></span>
+      <span class="footer__tag">Here to build something needed</span>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">Back to top</button>
+
+  <script src="js/script.js?v=7"></script>
+</body>
+</html>
