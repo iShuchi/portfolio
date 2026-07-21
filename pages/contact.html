@@ -9,7 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=22" />
+  <script>
+    /* Inner pages always wear the warm palette — set before first paint, independent of the deferred script. */
+    document.documentElement.classList.add("theme-warm");
+    try { sessionStorage.setItem("themeWarm", "1"); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../css/styles.css?v=30" />
 </head>
 <body>
 
@@ -61,6 +66,6 @@
     <span aria-hidden="true">&uarr;</span> Back to top
   </button>
 
-  <script src="../js/script.js?v=5"></script>
+  <script src="../js/script.js?v=8"></script>
 </body>
 </html>

@@ -5,9 +5,10 @@
   "use strict";
 
   /* ---- Intro splash (home page) ----
-     Fill the bar for 3s, then split the two panels apart to reveal the page.
-     Whether it shows at all was decided pre-paint in the page <head> (intro-skip
-     vs intro-lock) so there's no flash on repeat visits or deep links. */
+     Frost the page for 2s while a bar fills, then — the instant the bar completes —
+     faintly fade the whole splash away and reveal the page. Whether it shows at all
+     was decided pre-paint in the page <head> (intro-skip vs intro-lock) so there's
+     no flash on repeat visits or deep links. */
   (function () {
     var intro = document.getElementById("intro");
     if (!intro) return;                                   // not the home page
@@ -18,24 +19,34 @@
     }
     try { sessionStorage.setItem("introShown", "1"); } catch (e) {}
 
-    requestAnimationFrame(function () { intro.classList.add("is-filling"); });
+    var fill = intro.querySelector(".intro__bar-fill");
+    var revealed = false;
 
-    window.setTimeout(function () {
-      intro.classList.add("is-done");                     // split the curtain apart
+    var reveal = function () {
+      if (revealed) return;
+      revealed = true;
+      intro.classList.add("is-done");                     // faint disappear + bar thickens
       root.classList.remove("intro-lock");                // hand scrolling back
       var remove = function () {
         intro.classList.add("is-gone");
         if (intro.parentNode) intro.parentNode.removeChild(intro);
       };
-      var onEnd = function (e) {
-        if (e.target.classList.contains("intro__panel")) {
-          intro.removeEventListener("transitionend", onEnd);
+      intro.addEventListener("transitionend", function te(e) {
+        if (e.target === intro && e.propertyName === "opacity") {
+          intro.removeEventListener("transitionend", te);
           remove();
         }
-      };
-      intro.addEventListener("transitionend", onEnd);
-      window.setTimeout(remove, 1400);                    // fallback if transitionend misfires
-    }, 3000);
+      });
+      window.setTimeout(remove, 1100);                    // fallback if transitionend misfires
+    };
+
+    // Reveal exactly when the bar finishes filling.
+    if (fill) fill.addEventListener("transitionend", function (e) {
+      if (e.propertyName === "width") reveal();
+    });
+    window.setTimeout(reveal, 2300);                      // fallback in case the fill event is missed
+
+    requestAnimationFrame(function () { intro.classList.add("is-filling"); });
   })();
 
   /* ---- Warm ⇄ cool theme cross-fades between the home page and inner pages ----
