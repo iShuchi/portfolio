@@ -49,12 +49,6 @@
     requestAnimationFrame(function () { intro.classList.add("is-filling"); });
   })();
 
-  /* ---- Warm ⇄ cool theme cross-fades between the home page and inner pages ----
-     Inner pages (/pages/*) wear the warm palette; the home page stays cool. A
-     sessionStorage flag remembers which side we were on, so the colours cross-fade
-     on each crossing: cool→warm the first time you enter an inner page, warm→cool
-     when you return home. The home page's <head> pre-applies .theme-warm before the
-     first paint when we arrive warm, so the warm→cool fade starts without a flash. */
   (function () {
     var root = document.documentElement;
     var isInner = location.pathname.indexOf("/pages/") !== -1;
@@ -66,8 +60,6 @@
       try { on ? sessionStorage.setItem("themeWarm", "1") : sessionStorage.removeItem("themeWarm"); } catch (e) {}
     };
 
-    // Arm the transition, flip the palette on the next frame (so the current one paints
-    // first and the change animates), then disarm once the fade has run.
     var fade = function (toWarm) {
       root.classList.add("theme-animating");
       requestAnimationFrame(function () {
@@ -89,7 +81,6 @@
     }
   })();
 
-  /* ---- Nav border + back-to-top visibility on scroll ---- */
   var nav = document.getElementById("nav");
   var toTop = document.getElementById("toTop");
   var onScroll = function () {
@@ -123,8 +114,7 @@
     a.addEventListener("click", closeMenu);
   });
 
-  /* ---- Availability pill: reveal the CV button on hover, keep it out until
-         the user clicks elsewhere (instead of hiding the moment the cursor leaves) ---- */
+
   var avail = document.querySelector(".avail");
   if (avail) {
     var openAvail = function () { avail.classList.add("is-open"); };
@@ -135,9 +125,6 @@
     });
   }
 
-  /* ---- Skill graphs: nudge other focus-area tags out of the way of an open tree ----
-     When a skill's graph opens it can overlap neighbouring tags. On hover we measure the
-     graph's box and slide any intersecting tag out along its shortest exit, restoring on leave. */
   var skillsFloat = document.querySelector(".skills-float");
   if (skillsFloat) {
     var skillNodes = skillsFloat.querySelectorAll(".skill-node");
@@ -181,8 +168,6 @@
 
       items.forEach(eject);
 
-      // Relaxation: separate every overlapping pair, then re-eject from the graph. Repeat until settled,
-      // so no two tags (and no tag + graph) end up on top of each other.
       for (var iter = 0; iter < 40; iter++) {
         var moved = false;
         for (var i = 0; i < items.length; i++) {
@@ -243,8 +228,7 @@
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        // Toggle (instead of add + unobserve) so the slide-up replays
-        // every time the element re-enters the viewport, not just once.
+
         entry.target.classList.toggle("is-visible", entry.isIntersecting);
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
