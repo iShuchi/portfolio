@@ -13,7 +13,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=39" />
+  <script>
+    /* Pre-paint: if we're arriving from a warm inner page, start warm so the
+       warm→cool fade (run by script.js) begins without a flash of cool. */
+    try { if (sessionStorage.getItem("themeWarm") === "1") document.documentElement.classList.add("theme-warm"); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=41" />
 </head>
 <body>
 
@@ -274,6 +279,6 @@
 
   <button class="to-top" id="toTop" aria-label="Back to top">Back to top</button>
 
-  <script src="js/script.js?v=7"></script>
+  <script src="js/script.js?v=9"></script>
 </body>
 </html>

@@ -26,6 +26,39 @@
   --font-stencil: "Anton", Impact, "Haettenschweiler", sans-serif;  /* tall, tight — hero watermark */
 }
 
+/* ---- Warm palette — applied on inner pages ----
+   colorhunt.co/palette/ffedceffc193ff8383ff3737
+   FFEDCE cream · FFC193 peach · FF8383 coral · FF3737 red
+   Keyed on the root <html> element so an inline <head> script can set it pre-paint. */
+:root.theme-warm {
+  --bg:        #ffedce;   /* cream base */
+  --bg-alt:    #ffc193;   /* peach raised band */
+  --ink:       #5c2c22;   /* deep warm brown — readable body text */
+  --ink-soft:  #9c5748;   /* muted warm brown */
+  --line:      #f6d3ac;   /* warm hairline */
+  --accent:    #ff8383;   /* coral */
+  --accent-2:  #ff8383;
+  --gradient:  #ff8383;
+  --cyan:      #ff8383;
+  --accent-ink:#ff3737;   /* strong red — accent text & buttons */
+  --btn-ink:   #ff3737;
+  --card:      #ffedce;
+}
+
+/* While this flag is on, theme colours cross-fade smoothly instead of snapping.
+   Toggled around a .theme-warm change (either direction) then removed once the fade completes. */
+:root.theme-animating,
+:root.theme-animating * {
+  transition-property: background-color, background, color, border-color,
+                       outline-color, fill, stroke, box-shadow, opacity, transform !important;
+  transition-duration: .9s !important;
+  transition-timing-function: cubic-bezier(.4, 0, .2, 1) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.theme-animating,
+  :root.theme-animating * { transition-duration: 0s !important; }
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }

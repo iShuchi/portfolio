@@ -4,6 +4,46 @@
 (function () {
   "use strict";
 
+  /* ---- Warm ⇄ cool theme cross-fades between the home page and inner pages ----
+     Inner pages (/pages/*) wear the warm palette; the home page stays cool. A
+     sessionStorage flag remembers which side we were on, so the colours cross-fade
+     on each crossing: cool→warm the first time you enter an inner page, warm→cool
+     when you return home. The home page's <head> pre-applies .theme-warm before the
+     first paint when we arrive warm, so the warm→cool fade starts without a flash. */
+  (function () {
+    var root = document.documentElement;
+    var isInner = location.pathname.indexOf("/pages/") !== -1;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var warmNow = function () {
+      try { return sessionStorage.getItem("themeWarm") === "1"; } catch (e) { return false; }
+    };
+    var remember = function (on) {
+      try { on ? sessionStorage.setItem("themeWarm", "1") : sessionStorage.removeItem("themeWarm"); } catch (e) {}
+    };
+
+    // Arm the transition, flip the palette on the next frame (so the current one paints
+    // first and the change animates), then disarm once the fade has run.
+    var fade = function (toWarm) {
+      root.classList.add("theme-animating");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { root.classList.toggle("theme-warm", toWarm); });
+      });
+      window.setTimeout(function () { root.classList.remove("theme-animating"); }, 1000);
+    };
+
+    if (isInner) {
+      if (warmNow() || reduced) root.classList.add("theme-warm");  // already warm → no re-fade
+      else fade(true);                                             // cool → warm
+      remember(true);
+    } else if (root.classList.contains("theme-warm")) {            // home, arrived warm
+      if (reduced) root.classList.remove("theme-warm");
+      else fade(false);                                            // warm → cool
+      remember(false);
+    } else {
+      remember(false);                                             // home, already cool
+    }
+  })();
+
   /* ---- Nav border + back-to-top visibility on scroll ---- */
   var nav = document.getElementById("nav");
   var toTop = document.getElementById("toTop");
