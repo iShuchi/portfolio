@@ -14,13 +14,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
-    /* Pre-paint: if we're arriving from a warm inner page, start warm so the
-       warm→cool fade (run by script.js) begins without a flash of cool. */
-    try { if (sessionStorage.getItem("themeWarm") === "1") document.documentElement.classList.add("theme-warm"); } catch (e) {}
+    (function () {
+      var r = document.documentElement;
+      try { if (sessionStorage.getItem("themeWarm") === "1") r.classList.add("theme-warm"); } catch (e) {}
+      var reduced = false, shown = false;
+      try { reduced = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+      try { shown = sessionStorage.getItem("introShown") === "1"; } catch (e) {}
+      r.classList.add((location.hash || shown || reduced) ? "intro-skip" : "intro-lock");
+    })();
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=41" />
+  <noscript><style>.intro{display:none!important}</style></noscript>
+  <link rel="stylesheet" href="css/styles.css?v=42" />
 </head>
 <body>
+
+<!------------------ Intro splash — plays once per session on the home page ----------------->
+  <div class="intro" id="intro" role="presentation">
+    <div class="intro__panel intro__panel--top"></div>
+    <div class="intro__panel intro__panel--bottom"></div>
+    <div class="intro__inner">
+      <p class="intro__text">Welcome to My Life</p>
+      <div class="intro__bar"><span class="intro__bar-fill"></span></div>
+    </div>
+  </div>
 
 <!---------------------------Navigation Toolbar --------------------->
   <header class="nav" id="nav">
@@ -279,6 +295,6 @@
 
   <button class="to-top" id="toTop" aria-label="Back to top">Back to top</button>
 
-  <script src="js/script.js?v=9"></script>
+  <script src="js/script.js?v=10"></script>
 </body>
 </html>

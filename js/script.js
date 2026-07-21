@@ -4,6 +4,40 @@
 (function () {
   "use strict";
 
+  /* ---- Intro splash (home page) ----
+     Fill the bar for 3s, then split the two panels apart to reveal the page.
+     Whether it shows at all was decided pre-paint in the page <head> (intro-skip
+     vs intro-lock) so there's no flash on repeat visits or deep links. */
+  (function () {
+    var intro = document.getElementById("intro");
+    if (!intro) return;                                   // not the home page
+    var root = document.documentElement;
+    if (root.classList.contains("intro-skip")) {          // marked skip before paint
+      if (intro.parentNode) intro.parentNode.removeChild(intro);
+      return;
+    }
+    try { sessionStorage.setItem("introShown", "1"); } catch (e) {}
+
+    requestAnimationFrame(function () { intro.classList.add("is-filling"); });
+
+    window.setTimeout(function () {
+      intro.classList.add("is-done");                     // split the curtain apart
+      root.classList.remove("intro-lock");                // hand scrolling back
+      var remove = function () {
+        intro.classList.add("is-gone");
+        if (intro.parentNode) intro.parentNode.removeChild(intro);
+      };
+      var onEnd = function (e) {
+        if (e.target.classList.contains("intro__panel")) {
+          intro.removeEventListener("transitionend", onEnd);
+          remove();
+        }
+      };
+      intro.addEventListener("transitionend", onEnd);
+      window.setTimeout(remove, 1400);                    // fallback if transitionend misfires
+    }, 3000);
+  })();
+
   /* ---- Warm ⇄ cool theme cross-fades between the home page and inner pages ----
      Inner pages (/pages/*) wear the warm palette; the home page stays cool. A
      sessionStorage flag remembers which side we were on, so the colours cross-fade
