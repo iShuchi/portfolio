@@ -10,11 +10,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
-    /* Inner pages always wear the warm palette — set before first paint, independent of the deferred script. */
-    document.documentElement.classList.add("theme-warm");
-    try { sessionStorage.setItem("themeWarm", "1"); } catch (e) {}
+    /* Warm palette on inner pages. Arriving from the cool home page -> start cool and fade
+       to warm; already warm (moving between inner pages) -> apply it instantly. Self-contained,
+       so it never depends on the deferred script. */
+    (function () {
+      var r = document.documentElement, warm = false;
+      try { warm = sessionStorage.getItem("themeWarm") === "1"; } catch (e) {}
+      try { sessionStorage.setItem("themeWarm", "1"); } catch (e) {}
+      if (warm || matchMedia("(prefers-reduced-motion: reduce)").matches) { r.classList.add("theme-warm"); return; }
+      var go = function () {
+        r.classList.add("theme-animating");
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { r.classList.add("theme-warm"); });
+        });
+        setTimeout(function () { r.classList.remove("theme-animating"); }, 1000);
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
+      else go();
+    })();
   </script>
-  <link rel="stylesheet" href="../css/styles.css?v=30" />
+  <link rel="stylesheet" href="../css/styles.css?v=33" />
 </head>
 <body>
 
@@ -45,69 +60,75 @@
     </section>
 
     <section class="section">
-      <!-- EDIT YOUR PROJECTS HERE. Copy a <article class="project"> block to add more. -->
-      <div class="projects">
+      <p class="cardrow__hint">Click a card to expand &rarr;</p>
+      <!-- EDIT YOUR PROJECTS HERE. Each .card expands on click. -->
+      <div class="cardrow" aria-label="Projects — scroll horizontally, click a card to expand">
 
-        <article class="project reveal">
-          <div class="project__index">01</div>
-          <div class="project__body">
-            <h3 class="project__title">ADAS for Indian Road Conditions</h3>
-            <p class="project__desc">Re-engineering an Advanced Driver-Assistance System for the messy reality of Indian roads. A Model Predictive Control law drives the smart-assist systems, camera–LiDAR sensor fusion catches soft obstacles, and vehicle-dynamics models hold trajectory accuracy on nonlinear roads.</p>
-            <ul class="project__tags"><li>MPC</li><li>CARLA</li><li>Sensor Fusion</li><li>EKF</li></ul>
-          </div>
-          <div class="project__meta">
-            <span>2025 — Now</span>
-            <span>Autonomous Driving</span>
-            <span class="project__meta-note">B.Tech Final Year Project</span>
-          </div>
-        </article>
+        <div class="card" role="button" tabindex="0">
+          <span class="card__eyebrow">2025 — Now · Autonomous Driving</span>
+          <span class="card__title">ADAS for Indian Road Conditions</span>
+          <span class="card__org">B.Tech Final Year Project</span>
+          <span class="card__desc">Re-engineering an ADAS for the messy reality of Indian roads — MPC, camera–LiDAR fusion and vehicle-dynamics models.</span>
+          <ul class="card__tags"><li>MPC</li><li>CARLA</li><li>Sensor Fusion</li><li>EKF</li></ul>
+          <span class="card__more">
+            <p>Re-engineering an Advanced Driver-Assistance System for the unstructured reality of Indian roads — potholes, unmarked lanes and unpredictable agents. A Model Predictive Control law drives the smart-assist behaviours, while camera–LiDAR sensor fusion with an EKF catches soft obstacles that single sensors miss.</p>
+            <p>Vehicle-dynamics models keep trajectory tracking accurate through nonlinear, low-friction manoeuvres, all validated in the CARLA simulator.</p>
+          </span>
+          <span class="card__cue">Click to expand &rarr;</span>
+        </div>
 
-        <article class="project reveal">
-          <div class="project__index">02</div>
-          <div class="project__body">
-            <h3 class="project__title">High-Lift Blown-Wing Design for STOLs</h3>
-            <p class="project__desc">Optimised a high-lift NACA&nbsp;9412 airfoil with Particle Swarm Optimisation and a double-slotted flap, raising C<sub>L,max</sub> by 69% at 12° AoA. Simulated blown-wing propulsion using Actuator Disc and Sliding Mesh techniques.</p>
-            <ul class="project__tags"><li>ANSYS Fluent</li><li>CFD</li><li>PSO</li><li>XFOIL</li></ul>
-          </div>
-          <div class="project__meta">
-            <span>2025</span>
-            <span>Aerodynamics</span>
-            <span class="project__meta-note">Silver · Inter-IIT 14.0</span>
-          </div>
-        </article>
+        <div class="card" role="button" tabindex="0">
+          <span class="card__eyebrow">2025 · Aerodynamics</span>
+          <span class="card__title">High-Lift Blown-Wing Design for STOLs</span>
+          <span class="card__org">Silver · Inter-IIT Tech Meet 14.0</span>
+          <span class="card__desc">Optimised a NACA&nbsp;9412 high-lift airfoil with PSO and a double-slotted flap, raising C<sub>L,max</sub> by 69% at 12° AoA.</span>
+          <ul class="card__tags"><li>ANSYS Fluent</li><li>CFD</li><li>PSO</li><li>XFOIL</li></ul>
+          <span class="card__more">
+            <p>Designed a high-lift system for a Short Take-Off and Landing aircraft. Optimised a NACA&nbsp;9412 airfoil with a double-slotted flap using Particle Swarm Optimisation, raising the maximum lift coefficient by <strong>69% at 12° angle of attack</strong>.</p>
+            <p>Simulated blown-wing propulsion — where engine flow energises the wing — using Actuator Disc and Sliding Mesh techniques in ANSYS Fluent. The work earned a Silver medal at Inter-IIT Tech Meet 14.0.</p>
+          </span>
+          <span class="card__cue">Click to expand &rarr;</span>
+        </div>
 
-        <article class="project reveal">
-          <div class="project__index">03</div>
-          <div class="project__body">
-            <h3 class="project__title">GNSS-Denied Aerial Autonomy on Mars</h3>
-            <p class="project__desc">Autonomous navigation for an aerial vehicle on the Martian surface — no GNSS, no pseudolites. Built 3D maps with RTAB-Map and PCL, trained an ML model to identify safe landing spots, and used MoveIt RRT for path planning.</p>
-            <ul class="project__tags"><li>RTAB-Map</li><li>PX4</li><li>MoveIt</li><li>ML</li></ul>
-          </div>
-          <div class="project__meta">
-            <span>2024 — 2025</span>
-            <span>Aerial Robotics</span>
-            <span class="project__meta-note">ISRO Robotics Challenge</span>
-          </div>
-        </article>
+        <div class="card" role="button" tabindex="0">
+          <span class="card__eyebrow">2024 — 2025 · Aerial Robotics</span>
+          <span class="card__title">GNSS-Denied Aerial Autonomy on Mars</span>
+          <span class="card__org">ISRO Robotics Challenge</span>
+          <span class="card__desc">Autonomous navigation for a Martian aerial vehicle with no GNSS — RTAB-Map mapping, ML landing-site detection, MoveIt RRT.</span>
+          <ul class="card__tags"><li>RTAB-Map</li><li>PX4</li><li>MoveIt</li><li>ML</li></ul>
+          <span class="card__more">
+            <p>Autonomous navigation for an aerial vehicle on the Martian surface, where there is no GNSS and no pseudolite infrastructure. Built dense 3D maps of the terrain with RTAB-Map and the Point Cloud Library.</p>
+            <p>Trained a machine-learning model to identify safe landing sites from that terrain, and planned collision-free paths with MoveIt's RRT planner on a PX4 stack. Developed for the ISRO Robotics Challenge.</p>
+          </span>
+          <span class="card__cue">Click to expand &rarr;</span>
+        </div>
 
-        <article class="project reveal">
-          <div class="project__index">04</div>
-          <div class="project__body">
-            <h3 class="project__title">Fault-Tolerant Single-Motor Drone Control</h3>
-            <p class="project__desc">Kept a drone flying through a single motor failure with an active fault-tolerant approach. Decoded the PX4 firmware to detect and prevent collapse, applying Model Predictive Control with INDI, deployed on a Pixhawk&nbsp;6C&nbsp;Mini.</p>
-            <ul class="project__tags"><li>PX4</li><li>MPC</li><li>INDI</li><li>Pixhawk</li></ul>
-          </div>
-          <div class="project__meta">
-            <span>2024</span>
-            <span>Flight Control</span>
-            <span class="project__meta-note">Inter-IIT Tech Meet</span>
-          </div>
-        </article>
+        <div class="card" role="button" tabindex="0">
+          <span class="card__eyebrow">2024 · Flight Control</span>
+          <span class="card__title">Fault-Tolerant Single-Motor Drone Control</span>
+          <span class="card__org">Inter-IIT Tech Meet</span>
+          <span class="card__desc">Kept a quadrotor flying through a motor failure — PX4 firmware decoding and MPC with INDI on a Pixhawk&nbsp;6C&nbsp;Mini.</span>
+          <ul class="card__tags"><li>PX4</li><li>MPC</li><li>INDI</li><li>Pixhawk</li></ul>
+          <span class="card__more">
+            <p>An active fault-tolerant control scheme that keeps a drone airborne through a complete single-motor failure. Decoded the PX4 firmware to detect the failure and prevent attitude collapse.</p>
+            <p>Applied Model Predictive Control combined with Incremental Nonlinear Dynamic Inversion (INDI) to redistribute control authority across the remaining motors, deployed and flight-tested on a Pixhawk&nbsp;6C&nbsp;Mini.</p>
+          </span>
+          <span class="card__cue">Click to expand &rarr;</span>
+        </div>
 
       </div>
     </section>
 
   </main>
+
+  <!-- Expand-on-click modal -->
+  <div class="cardmodal" id="cardModal" aria-hidden="true">
+    <div class="cardmodal__backdrop" data-close></div>
+    <div class="cardmodal__panel" role="dialog" aria-modal="true" aria-label="Details">
+      <button class="cardmodal__close" data-close aria-label="Close">&times;</button>
+      <div class="cardmodal__body"></div>
+    </div>
+  </div>
 
   <footer class="footer">
     <div class="footer__row">
@@ -120,6 +141,6 @@
     <span aria-hidden="true">&uarr;</span> Back to top
   </button>
 
-  <script src="../js/script.js?v=8"></script>
+  <script src="../js/script.js?v=9"></script>
 </body>
 </html>

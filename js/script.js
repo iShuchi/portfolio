@@ -51,34 +51,24 @@
 
   (function () {
     var root = document.documentElement;
-    var isInner = location.pathname.indexOf("/pages/") !== -1;
+    // Inner pages (/pages/*) own their warm palette + cool→warm fade in their <head>
+    // script. Here we only handle the home page's warm→cool return so the two never
+    // fight over the class (which was collapsing the fade into an instant snap).
+    if (location.pathname.indexOf("/pages/") !== -1) return;
+
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var warmNow = function () {
-      try { return sessionStorage.getItem("themeWarm") === "1"; } catch (e) { return false; }
-    };
-    var remember = function (on) {
-      try { on ? sessionStorage.setItem("themeWarm", "1") : sessionStorage.removeItem("themeWarm"); } catch (e) {}
-    };
-
-    var fade = function (toWarm) {
-      root.classList.add("theme-animating");
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () { root.classList.toggle("theme-warm", toWarm); });
-      });
-      window.setTimeout(function () { root.classList.remove("theme-animating"); }, 1000);
-    };
-
-    if (isInner) {
-      if (warmNow() || reduced) root.classList.add("theme-warm");  // already warm → no re-fade
-      else fade(true);                                             // cool → warm
-      remember(true);
-    } else if (root.classList.contains("theme-warm")) {            // home, arrived warm
-      if (reduced) root.classList.remove("theme-warm");
-      else fade(false);                                            // warm → cool
-      remember(false);
-    } else {
-      remember(false);                                             // home, already cool
+    if (root.classList.contains("theme-warm")) {          // home, arrived warm from an inner page
+      if (reduced) {
+        root.classList.remove("theme-warm");
+      } else {
+        root.classList.add("theme-animating");
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { root.classList.remove("theme-warm"); });
+        });
+        window.setTimeout(function () { root.classList.remove("theme-animating"); }, 1000);
+      }
     }
+    try { sessionStorage.removeItem("themeWarm"); } catch (e) {}   // home is cool now
   })();
 
   var nav = document.getElementById("nav");
@@ -285,5 +275,41 @@
     });
 
     start();
+  }
+
+  /* ---- Interactive cards: click a card to expand it into a modal on the same screen ---- */
+  var cardModal = document.getElementById("cardModal");
+  if (cardModal) {
+    var modalBody = cardModal.querySelector(".cardmodal__body");
+    var closeBtn = cardModal.querySelector(".cardmodal__close");
+    var lastCard = null;
+
+    var openCard = function (card) {
+      lastCard = card;
+      modalBody.innerHTML = '<div class="card card--expanded">' + card.innerHTML + "</div>";
+      cardModal.classList.add("is-open");
+      cardModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      if (closeBtn) closeBtn.focus();
+    };
+    var closeCard = function () {
+      cardModal.classList.remove("is-open");
+      cardModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      if (lastCard) { lastCard.focus(); lastCard = null; }
+    };
+
+    document.querySelectorAll(".cardrow .card").forEach(function (card) {
+      card.addEventListener("click", function () { openCard(card); });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCard(card); }
+      });
+    });
+    cardModal.querySelectorAll("[data-close]").forEach(function (el) {
+      el.addEventListener("click", closeCard);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && cardModal.classList.contains("is-open")) closeCard();
+    });
   }
 })();

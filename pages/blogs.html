@@ -10,11 +10,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
-    /* Inner pages always wear the warm palette — set before first paint, independent of the deferred script. */
-    document.documentElement.classList.add("theme-warm");
-    try { sessionStorage.setItem("themeWarm", "1"); } catch (e) {}
+    /* Warm palette on inner pages. Arriving from the cool home page -> start cool and fade
+       to warm; already warm (moving between inner pages) -> apply it instantly. Self-contained,
+       so it never depends on the deferred script. */
+    (function () {
+      var r = document.documentElement, warm = false;
+      try { warm = sessionStorage.getItem("themeWarm") === "1"; } catch (e) {}
+      try { sessionStorage.setItem("themeWarm", "1"); } catch (e) {}
+      if (warm || matchMedia("(prefers-reduced-motion: reduce)").matches) { r.classList.add("theme-warm"); return; }
+      var go = function () {
+        r.classList.add("theme-animating");
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { r.classList.add("theme-warm"); });
+        });
+        setTimeout(function () { r.classList.remove("theme-animating"); }, 1000);
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
+      else go();
+    })();
   </script>
-  <link rel="stylesheet" href="../css/styles.css?v=30" />
+  <link rel="stylesheet" href="../css/styles.css?v=33" />
 </head>
 <body>
 
@@ -73,6 +88,6 @@
     <span aria-hidden="true">&uarr;</span> Back to top
   </button>
 
-  <script src="../js/script.js?v=8"></script>
+  <script src="../js/script.js?v=9"></script>
 </body>
 </html>

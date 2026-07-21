@@ -10,11 +10,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
-    /* Inner pages always wear the warm palette — set before first paint, independent of the deferred script. */
-    document.documentElement.classList.add("theme-warm");
-    try { sessionStorage.setItem("themeWarm", "1"); } catch (e) {}
+    /* Warm palette on inner pages. Arriving from the cool home page -> start cool and fade
+       to warm; already warm (moving between inner pages) -> apply it instantly. Self-contained,
+       so it never depends on the deferred script. */
+    (function () {
+      var r = document.documentElement, warm = false;
+      try { warm = sessionStorage.getItem("themeWarm") === "1"; } catch (e) {}
+      try { sessionStorage.setItem("themeWarm", "1"); } catch (e) {}
+      if (warm || matchMedia("(prefers-reduced-motion: reduce)").matches) { r.classList.add("theme-warm"); return; }
+      var go = function () {
+        r.classList.add("theme-animating");
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { r.classList.add("theme-warm"); });
+        });
+        setTimeout(function () { r.classList.remove("theme-animating"); }, 1000);
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
+      else go();
+    })();
   </script>
-  <link rel="stylesheet" href="../css/styles.css?v=30" />
+  <link rel="stylesheet" href="../css/styles.css?v=33" />
 </head>
 <body>
 
@@ -38,56 +53,76 @@
   </div>
 
   <main id="top">
-    <section class="page-hero">
-      <p class="page-hero__eyebrow">(02) Where I've worked</p>
-      <h1 class="page-hero__title">Experience<span class="hero__accent-dot" style="color:var(--accent)">.</span></h1>
-      <p class="page-hero__sub">Four robotics internships across industry and research — building autonomy for pallet trucks and mobile robots, and researching soft, bio-inspired machines at the Max Planck Institute.</p>
-    </section>
-
     <section class="section">
-      <!-- EDIT YOUR INTERNSHIPS HERE. Copy a .timeline__item to add more. -->
-      <ol class="timeline">
+      <p class="cardrow__hint">Click a card to expand &rarr;</p>
+      <!-- EDIT YOUR INTERNSHIPS HERE. Each .card expands on click. -->
+      <div class="cardrow" aria-label="Experience — scroll horizontally, click a card to expand">
 
-        <li class="timeline__item reveal">
-          <div class="timeline__when">Jan 2026 — Present</div>
-          <div class="timeline__content">
-            <h3>Robot Software Intern</h3>
-            <p class="timeline__org">Delhivery Ltd. · Maharashtra</p>
-            <p>End-to-end autonomous navigation for battery-operated pallet trucks: customised the navigation stack to <strong>0.076&nbsp;s</strong> latency, tuned a Model Predictive Path Integral (MPPI) controller, built a dynamic edge-scoring algorithm for route selection, and Bayesian occupancy-grid mapping fused with localisation.</p>
-          </div>
-        </li>
+        <div class="card" role="button" tabindex="0">
+          <span class="card__eyebrow">Jan 2026 — Present</span>
+          <span class="card__title">Robot Software Intern</span>
+          <span class="card__org">Delhivery Ltd. · Maharashtra</span>
+          <span class="card__desc">End-to-end autonomous navigation for battery-operated pallet trucks — a customised stack running at 0.076&nbsp;s latency.</span>
+          <ul class="card__tags"><li>MPPI</li><li>Nav2</li><li>SLAM</li><li>Route Planning</li></ul>
+          <span class="card__more">
+            <p>Owned the full autonomy pipeline for battery-operated pallet trucks moving goods across warehouse floors. Trimmed the navigation stack's control loop to a <strong>0.076&nbsp;s</strong> latency and tuned a Model Predictive Path Integral (MPPI) controller for smooth, collision-free motion around dynamic obstacles.</p>
+            <p>Designed a dynamic edge-scoring algorithm that selects the best route through a warehouse route-graph in real time, and fused Bayesian occupancy-grid mapping with localisation for reliable pose estimation on repetitive, feature-poor aisles.</p>
+          </span>
+          <span class="card__cue">Click to expand &rarr;</span>
+        </div>
 
-        <li class="timeline__item reveal">
-          <div class="timeline__when">Jun 2025 — Aug 2025</div>
-          <div class="timeline__content">
-            <h3>Robotics Summer Intern</h3>
-            <p class="timeline__org">Max Planck Institute for Intelligent Systems · Germany</p>
-            <p>Designed a bio-inspired soft capacitive actuator for millimetre-scale robots: derived a parametric model of herringbone origami from motion constraints, and fabricated dielectric-encapsulated electrodes via plasma treatment, thin-film metal deposition and laser hatching.</p>
-          </div>
-        </li>
+        <div class="card" role="button" tabindex="0">
+          <span class="card__eyebrow">Jun 2025 — Aug 2025</span>
+          <span class="card__title">Robotics Summer Intern</span>
+          <span class="card__org">Max Planck Institute for Intelligent Systems · Germany</span>
+          <span class="card__desc">Bio-inspired soft capacitive actuator for millimetre-scale robots — parametric origami modelling to cleanroom fabrication.</span>
+          <ul class="card__tags"><li>Soft Robotics</li><li>Origami</li><li>FEM</li><li>Fabrication</li></ul>
+          <span class="card__more">
+            <p>Researched soft, millimetre-scale actuators at a leading soft-robotics lab. Derived a parametric model of a herringbone-origami actuator directly from its motion constraints, letting the geometry be tuned for a target bend and force.</p>
+            <p>On the fabrication side, built dielectric-encapsulated electrodes using plasma surface treatment, thin-film metal deposition and laser hatching — bridging analytical modelling with hands-on cleanroom process work.</p>
+          </span>
+          <span class="card__cue">Click to expand &rarr;</span>
+        </div>
 
-        <li class="timeline__item reveal">
-          <div class="timeline__when">May 2024 — Jul 2024</div>
-          <div class="timeline__content">
-            <h3>Robot Software Intern</h3>
-            <p class="timeline__org">Sakar Robotics · Pune, Maharashtra</p>
-            <p>Built an autonomous navigation system with SLAM: deployed RTAB-Map for 3D mapping on an Autonomous Mobile Robot, used the Point Cloud Library for wall segmentation in a manipulator's perception, and ran Isaac ROS Visual SLAM on a Jetson Orin Nano at industrial level.</p>
-          </div>
-        </li>
+        <div class="card" role="button" tabindex="0">
+          <span class="card__eyebrow">May 2024 — Jul 2024</span>
+          <span class="card__title">Robot Software Intern</span>
+          <span class="card__org">Sakar Robotics · Pune, Maharashtra</span>
+          <span class="card__desc">Autonomous navigation with SLAM on an industrial AMR — RTAB-Map 3D mapping and Isaac ROS Visual SLAM on Jetson.</span>
+          <ul class="card__tags"><li>RTAB-Map</li><li>PCL</li><li>Isaac ROS</li><li>Jetson</li></ul>
+          <span class="card__more">
+            <p>Built an autonomous navigation system for an Autonomous Mobile Robot on the factory floor. Deployed RTAB-Map for dense 3D mapping and used the Point Cloud Library to segment walls for a manipulator's perception pipeline.</p>
+            <p>Ran Isaac ROS Visual SLAM on a Jetson Orin Nano, validating localisation accuracy at industrial cycle rates.</p>
+          </span>
+          <span class="card__cue">Click to expand &rarr;</span>
+        </div>
 
-        <li class="timeline__item reveal">
-          <div class="timeline__when">Jan 2024 — May 2024</div>
-          <div class="timeline__content">
-            <h3>Research Intern</h3>
-            <p class="timeline__org">Bio-Robotics &amp; Artificial Intelligence Laboratory</p>
-            <p>Novel underwater propulsion via an origami-based buoyancy regulator: designed in Creo, 3D-printed in TPU and PLA, ran CFD &amp; FEA in SolidWorks, and validated stability, factor of safety and life cycle with a MATLAB model.</p>
-          </div>
-        </li>
+        <div class="card" role="button" tabindex="0">
+          <span class="card__eyebrow">Jan 2024 — May 2024</span>
+          <span class="card__title">Research Intern</span>
+          <span class="card__org">Bio-Robotics &amp; Artificial Intelligence Laboratory</span>
+          <span class="card__desc">Novel underwater propulsion via an origami-based buoyancy regulator — design, print, CFD/FEA and MATLAB validation.</span>
+          <ul class="card__tags"><li>Creo</li><li>CFD</li><li>FEA</li><li>MATLAB</li></ul>
+          <span class="card__more">
+            <p>Explored a novel underwater propulsion concept built around an origami-based buoyancy regulator. Designed the mechanism in Creo and 3D-printed prototypes in TPU and PLA, then ran CFD and FEA in SolidWorks to characterise flow and structural response.</p>
+            <p>Validated stability, factor of safety and expected life cycle with a MATLAB model — work that fed into the ASME-IDETC publication.</p>
+          </span>
+          <span class="card__cue">Click to expand &rarr;</span>
+        </div>
 
-      </ol>
+      </div>
     </section>
 
   </main>
+
+  <!-- Expand-on-click modal -->
+  <div class="cardmodal" id="cardModal" aria-hidden="true">
+    <div class="cardmodal__backdrop" data-close></div>
+    <div class="cardmodal__panel" role="dialog" aria-modal="true" aria-label="Details">
+      <button class="cardmodal__close" data-close aria-label="Close">&times;</button>
+      <div class="cardmodal__body"></div>
+    </div>
+  </div>
 
   <footer class="footer">
     <div class="footer__row">
@@ -100,6 +135,6 @@
     <span aria-hidden="true">&uarr;</span> Back to top
   </button>
 
-  <script src="../js/script.js?v=8"></script>
+  <script src="../js/script.js?v=9"></script>
 </body>
 </html>
