@@ -10,9 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
-    /* Warm palette on inner pages. Arriving from the cool home page -> start cool and fade
-       to warm; already warm (moving between inner pages) -> apply it instantly. Self-contained,
-       so it never depends on the deferred script. */
     (function () {
       var r = document.documentElement, warm = false;
       try { warm = sessionStorage.getItem("themeWarm") === "1"; } catch (e) {}
@@ -29,7 +26,7 @@
       else go();
     })();
   </script>
-  <link rel="stylesheet" href="../css/styles.css?v=34" />
+  <link rel="stylesheet" href="../css/styles.css?v=64" />
 </head>
 <body>
 
@@ -54,60 +51,120 @@
 
   <main id="top">
     <section class="section">
-      <p class="cardrow__hint">Click a card to expand &rarr;</p>
       <!-- EDIT YOUR INTERNSHIPS HERE. Each .card expands on click. -->
       <div class="cardrow" aria-label="Experience — scroll horizontally, click a card to expand">
 
         <div class="card" role="button" tabindex="0">
           <span class="card__eyebrow">Jan 2026 — Present</span>
           <span class="card__title">Robot Software Intern</span>
-          <span class="card__org">Delhivery Ltd. · Maharashtra</span>
+          <span class="card__org"><span class="card__hl">Delhivery Ltd.</span> · Maharashtra</span>
+          <span class="card__media"></span>
+          <span class="card__detail"></span>
+          <span class="card__logo card__logo--empty" aria-hidden="true"></span>
           <span class="card__desc">End-to-end autonomous navigation for battery-operated pallet trucks — a customised stack running at 0.076&nbsp;s latency.</span>
           <ul class="card__tags"><li>MPPI</li><li>Nav2</li><li>SLAM</li><li>Route Planning</li></ul>
           <span class="card__more">
             <p>Owned the full autonomy pipeline for battery-operated pallet trucks moving goods across warehouse floors. Trimmed the navigation stack's control loop to a <strong>0.076&nbsp;s</strong> latency and tuned a Model Predictive Path Integral (MPPI) controller for smooth, collision-free motion around dynamic obstacles.</p>
             <p>Designed a dynamic edge-scoring algorithm that selects the best route through a warehouse route-graph in real time, and fused Bayesian occupancy-grid mapping with localisation for reliable pose estimation on repetitive, feature-poor aisles.</p>
           </span>
-          <span class="card__cue">Click to expand &rarr;</span>
         </div>
 
         <div class="card" role="button" tabindex="0">
-          <span class="card__eyebrow">Jun 2025 — Aug 2025</span>
+          <span class="card__eyebrow">Jun 2025 To Aug 2025</span>
           <span class="card__title">Robotics Summer Intern</span>
-          <span class="card__org">Max Planck Institute for Intelligent Systems · Germany</span>
-          <span class="card__desc">Bio-inspired soft capacitive actuator for millimetre-scale robots — parametric origami modelling to cleanroom fabrication.</span>
-          <ul class="card__tags"><li>Soft Robotics</li><li>Origami</li><li>FEM</li><li>Fabrication</li></ul>
+          <span class="card__org"><span class="card__hl">Max Planck Institute for Intelligent Systems</span> · Germany</span>
+          <span class="card__media"><img src="../assets/MPI-IS/MPI-IS_B2M_Team.jpeg" alt="Shuchi with the Bio-inspired Autonomous Miniature Robots team at the Max Planck Institute for Intelligent Systems" loading="lazy" /></span>
+          <span class="card__detail"><span class="imgloop">
+            <img src="../assets/MPI-IS/MPI-IS_Intro-Pic.jpeg" alt="Shuchi at the Max Planck Institute for Intelligent Systems entrance sign" loading="lazy" />
+            <img src="../assets/MPI-IS/MPI-IS_Cabin_Pic.jpeg" alt="Shuchi at the Max Planck Institute campus cabin" loading="lazy" />
+            <img src="../assets/MPI-IS/with-team.jpg" alt="Shuchi with the team at the Max Planck Institute for Intelligent Systems" loading="lazy" />
+            <img src="../assets/MPI-IS/MPI-IS_Intro-Pic.jpeg" alt="" aria-hidden="true" loading="lazy" />
+          </span></span>
+          <img class="card__logo" src="../assets/logos/MPI-IS.png?v=2" alt="" aria-hidden="true" />
+          <span class="card__desc">Design &amp; Development of Bio-Inspired Soft Capacitive Actuator</span>
+          <ul class="card__tags"><li>Soft Robotics</li><li>Mathematical Modelling</li><li>Parametric Modelling</li><li>Laser Hatching</li><li>Plasma Treatment</li></ul>
           <span class="card__more">
-            <p>Researched soft, millimetre-scale actuators at a leading soft-robotics lab. Derived a parametric model of a herringbone-origami actuator directly from its motion constraints, letting the geometry be tuned for a target bend and force.</p>
-            <p>On the fabrication side, built dielectric-encapsulated electrodes using plasma surface treatment, thin-film metal deposition and laser hatching — bridging analytical modelling with hands-on cleanroom process work.</p>
+            <p>The developed device was a <strong>bio-inspired capacitive zipping actuator</strong> using an electric field across a parylene dielectric at each hinge which generates an electrostatic force that folds the origami until full zipping, producing contraction. A <strong>herringbone tessellation</strong> was selected for being a rigid sheet which retains a single isometric degree of freedom while remaining highly integrable into arbitrary motions, a deliberate first step toward higher-DoF soft actuators.</p>
+            <p>The unit-cell of herringbone was made fully parametric by collapsing five candidate variables down to <strong>three independent parameters</strong> using boundary conditions on the folding motion. An analytical model was derived as a <strong>surface-based model</strong> with an implicit fold relation. Every remaining dimension follows from the three independents, driving parametric CAD model which produced distinct mold variants.</p>
           </span>
-          <span class="card__cue">Click to expand &rarr;</span>
+          <div class="card__profile">
+            <a class="profilebtn" href="https://is.mpg.de/bmm/person/ssaxena" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/logos/MPI-IS.png?v=2" alt="Max Planck" />
+              <span>Max Planck Profile</span>
+            </a>
+          </div>
+          <ul class="card__skills">
+            <li>Soft Robotics</li>
+            <li>Mathematical Modelling</li>
+            <li>Parametric Modelling</li>
+            <li>Laser Hatching</li>
+            <li>Plasma Treatment</li>
+          </ul>
+          <div class="card__tools">
+            <img src="../assets/logos/solidworks.svg?v=2" alt="SolidWorks" loading="lazy" />
+            <img src="../assets/logos/creo.png?v=3" alt="Creo" loading="lazy" />
+            <img src="../assets/logos/python.svg?v=2" alt="Python" loading="lazy" />
+          </div>
+          <div class="card__featured">
+            <a class="feat" href="https://rig-internships.de/en/news/shuchi-saxena" target="_blank" rel="noopener noreferrer">
+              <img class="feat__logo" src="../assets/logos/rig.png?v=1" alt="Robotics Institute Germany" loading="lazy" />
+              <span class="feat__text">
+                <span class="feat__title">InternViews #6: Shuchi Saxena</span>
+                <span class="feat__desc">Robotics Institute Germany interviews Shuchi Saxena for summer of 2025 at MPI-IS.</span>
+              </span>
+            </a>
+            <a class="feat" href="https://www.linkedin.com/posts/internviews-rigi-robotics-share-7396148083933413376-IjsC/" target="_blank" rel="noopener noreferrer">
+              <img class="feat__logo" src="../assets/logos/linkedin.svg?v=1" alt="LinkedIn" loading="lazy" />
+              <span class="feat__text">
+                <span class="feat__title">RIGI InternViews Feature</span>
+                <span class="feat__desc">In our InternViews series, we meet Shuchi Saxena, a student from mechanical engineering at the Indian Institute of Technology Patna, Bihar, India. </span>
+              </span>
+            </a>
+            <a class="feat" href="https://www.linkedin.com/feed/update/urn:li:activity:7361119929963589633/" target="_blank" rel="noopener noreferrer">
+              <img class="feat__logo" src="../assets/logos/linkedin.svg?v=1" alt="LinkedIn" loading="lazy" />
+              <span class="feat__text">
+                <span class="feat__title">Dr. Florian Hartmann Feature</span>
+                <span class="feat__desc">I am grateful to work with such talented people! At MPI-IS, we welcome researchers from all around the world</span>
+              </span>
+            </a>
+            <a class="feat" href="https://www.linkedin.com/feed/update/urn:li:activity:7327949348263157762/" target="_blank" rel="noopener noreferrer">
+              <img class="feat__logo" src="../assets/logos/linkedin.svg?v=1" alt="LinkedIn" loading="lazy" />
+              <span class="feat__text">
+                <span class="feat__title">IIT Patna Celebration Post</span>
+                <span class="feat__desc">We are delighted to announce that Ms. Shuchi Saxena, a third-year student from Department of Mechanical Engineering at IIT Patna, has been selected</span>
+              </span>
+            </a>
+          </div>
         </div>
 
         <div class="card" role="button" tabindex="0">
           <span class="card__eyebrow">May 2024 — Jul 2024</span>
           <span class="card__title">Robot Software Intern</span>
-          <span class="card__org">Sakar Robotics · Pune, Maharashtra</span>
+          <span class="card__org"><span class="card__hl">Sakar Robotics</span> · Pune, Maharashtra</span>
+          <span class="card__media"></span>
+          <span class="card__detail"></span>
+          <span class="card__logo card__logo--empty" aria-hidden="true"></span>
           <span class="card__desc">Autonomous navigation with SLAM on an industrial AMR — RTAB-Map 3D mapping and Isaac ROS Visual SLAM on Jetson.</span>
           <ul class="card__tags"><li>RTAB-Map</li><li>PCL</li><li>Isaac ROS</li><li>Jetson</li></ul>
           <span class="card__more">
             <p>Built an autonomous navigation system for an Autonomous Mobile Robot on the factory floor. Deployed RTAB-Map for dense 3D mapping and used the Point Cloud Library to segment walls for a manipulator's perception pipeline.</p>
             <p>Ran Isaac ROS Visual SLAM on a Jetson Orin Nano, validating localisation accuracy at industrial cycle rates.</p>
           </span>
-          <span class="card__cue">Click to expand &rarr;</span>
         </div>
 
         <div class="card" role="button" tabindex="0">
           <span class="card__eyebrow">Jan 2024 — May 2024</span>
           <span class="card__title">Research Intern</span>
-          <span class="card__org">Bio-Robotics &amp; Artificial Intelligence Laboratory</span>
+          <span class="card__org"><span class="card__hl">Bio-Robotics &amp; Artificial Intelligence Laboratory</span></span>
+          <span class="card__media"></span>
+          <span class="card__detail"></span>
+          <span class="card__logo card__logo--empty" aria-hidden="true"></span>
           <span class="card__desc">Novel underwater propulsion via an origami-based buoyancy regulator — design, print, CFD/FEA and MATLAB validation.</span>
           <ul class="card__tags"><li>Creo</li><li>CFD</li><li>FEA</li><li>MATLAB</li></ul>
           <span class="card__more">
             <p>Explored a novel underwater propulsion concept built around an origami-based buoyancy regulator. Designed the mechanism in Creo and 3D-printed prototypes in TPU and PLA, then ran CFD and FEA in SolidWorks to characterise flow and structural response.</p>
             <p>Validated stability, factor of safety and expected life cycle with a MATLAB model — work that fed into the ASME-IDETC publication.</p>
           </span>
-          <span class="card__cue">Click to expand &rarr;</span>
         </div>
 
       </div>
@@ -131,10 +188,8 @@
     </div>
   </footer>
 
-  <button class="to-top" id="toTop" aria-label="Back to top">
-    <span aria-hidden="true">&uarr;</span> Back to top
-  </button>
+  <button class="to-top" id="toTop" aria-label="Back to top">Back to top</button>
 
-  <script src="../js/script.js?v=10"></script>
+  <script src="../js/script.js?v=17"></script>
 </body>
 </html>

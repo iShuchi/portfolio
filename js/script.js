@@ -286,7 +286,51 @@
 
     var openCard = function (card) {
       lastCard = card;
-      modalBody.innerHTML = '<div class="card card--expanded">' + card.innerHTML + "</div>";
+      var q = function (sel) { var el = card.querySelector(sel); return el ? el.innerHTML : ""; };
+      var media = card.querySelector(".card__media");
+      var detail = card.querySelector(".card__detail");
+      var eyebrow = q(".card__eyebrow");
+      var title = q(".card__title");
+      var org = q(".card__org");
+      var desc = q(".card__desc");
+      var more = q(".card__more");
+      var tags = q(".card__tags");
+      var skills = card.querySelector(".card__skills");
+      var tools = card.querySelector(".card__tools");
+      var featured = card.querySelector(".card__featured");
+      var profile = card.querySelector(".card__profile");
+
+      var html = '<div class="expanded">';
+      if (media) html += '<div class="expanded__banner">' + media.innerHTML + "</div>";
+      html += '<div class="expanded__head">';
+      html += '<div class="expanded__headText">';
+      if (title) html += '<h2 class="expanded__title">' + title + "</h2>";
+      if (org) html += '<p class="expanded__org">' + org + "</p>";
+      html += "</div>";
+      if (eyebrow) html += '<span class="expanded__dur">' + eyebrow + "</span>";
+      html += "</div>";
+      // Problem statement + description on the left; the detail photo (if any) at the right.
+      html += '<div class="expanded__main">';
+      html += '<div class="expanded__text">';
+      if (desc) html += '<p class="expanded__lead">' + desc + "</p>";
+      if (more) html += '<div class="expanded__body">' + more + "</div>";
+      if (profile) html += profile.innerHTML;
+      html += "</div>";
+      if (detail) html += '<figure class="expanded__figure">' + detail.innerHTML + "</figure>";
+      html += "</div>";
+      // Skills + Tools sections after the description (fall back to the tag capsule otherwise).
+      if (skills || tools || featured) {
+        html += '<div class="expanded__meta">';
+        if (skills) html += '<section class="expanded__group"><h3 class="expanded__grouptitle">Knowledge Base</h3><ul class="expanded__pills">' + skills.innerHTML + "</ul></section>";
+        if (tools) html += '<section class="expanded__group"><h3 class="expanded__grouptitle">Skills</h3><div class="expanded__tools">' + tools.innerHTML + "</div></section>";
+        if (featured) html += '<section class="expanded__group expanded__group--featured"><h3 class="expanded__grouptitle">Featured<span class="expanded__dot">.</span></h3><div class="expanded__featured">' + featured.innerHTML + "</div></section>";
+        html += "</div>";
+      } else if (tags) {
+        html += '<ul class="expanded__tags">' + tags + "</ul>";
+      }
+      html += "</div>";
+
+      modalBody.innerHTML = html;
       cardModal.classList.add("is-open");
       cardModal.setAttribute("aria-hidden", "false");
       document.body.classList.add("modal-open");
