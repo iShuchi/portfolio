@@ -26,7 +26,7 @@
       else go();
     })();
   </script>
-  <link rel="stylesheet" href="../css/styles.css?v=64" />
+  <link rel="stylesheet" href="../css/styles.css?v=74" />
 </head>
 <body>
 
@@ -60,7 +60,7 @@
           <span class="card__org"><span class="card__hl">Delhivery Ltd.</span> · Maharashtra</span>
           <span class="card__media"></span>
           <span class="card__detail"></span>
-          <span class="card__logo card__logo--empty" aria-hidden="true"></span>
+          <img class="card__logo card__logo--sm" src="../assets/logos/delhivery.png?v=1" alt="" aria-hidden="true" />
           <span class="card__desc">End-to-end autonomous navigation for battery-operated pallet trucks — a customised stack running at 0.076&nbsp;s latency.</span>
           <ul class="card__tags"><li>MPPI</li><li>Nav2</li><li>SLAM</li><li>Route Planning</li></ul>
           <span class="card__more">
@@ -137,34 +137,64 @@
           </div>
         </div>
 
-        <div class="card" role="button" tabindex="0">
-          <span class="card__eyebrow">May 2024 — Jul 2024</span>
+        <div class="card card--preview" role="button" tabindex="0">
+          <span class="card__eyebrow">May 2024 TO Jul 2024</span>
           <span class="card__title">Robot Software Intern</span>
-          <span class="card__org"><span class="card__hl">Sakar Robotics</span> · Pune, Maharashtra</span>
-          <span class="card__media"></span>
-          <span class="card__detail"></span>
-          <span class="card__logo card__logo--empty" aria-hidden="true"></span>
-          <span class="card__desc">Autonomous navigation with SLAM on an industrial AMR — RTAB-Map 3D mapping and Isaac ROS Visual SLAM on Jetson.</span>
-          <ul class="card__tags"><li>RTAB-Map</li><li>PCL</li><li>Isaac ROS</li><li>Jetson</li></ul>
+          <span class="card__org"><span class="card__hl">Sakar Robotics</span> <span class="card__sep">·</span> <span class="card__place">Pune, Maharashtra</span></span>
+          <span class="card__detail"><img src="../assets/sakar/just-me.png" alt="Shuchi beside the Sakar Robotics sign at the company's Pune office" loading="lazy" /></span>
+          <img class="card__logo card__logo--sm" src="../assets/logos/sakar-robotics.png?v=1" alt="" aria-hidden="true" />
+          <span class="card__desc">Developed an Autonomous Navigation System with Simultaneous Localization & Mapping (SLAM)</span>
+          <ul class="card__tags"><li>Simultaenous Localisation & Mapping (SLAM)</li><li>RTAB-Map</li><li>Point Cloud Library</li><li>Wall Segmentation</li><li>Isaac ROS Nvblox</li></ul>
           <span class="card__more">
-            <p>Built an autonomous navigation system for an Autonomous Mobile Robot on the factory floor. Deployed RTAB-Map for dense 3D mapping and used the Point Cloud Library to segment walls for a manipulator's perception pipeline.</p>
-            <p>Ran Isaac ROS Visual SLAM on a Jetson Orin Nano, validating localisation accuracy at industrial cycle rates.</p>
+            <p>Th internship was focussed to build an environment model for an Autonomous Mobile Robot (AMR) carrying a robotic arm that paints walls. Thus the arm had to know where surfaces sit in 3D pointcloud. <strong>RTAB-Map</strong> was chosen as the graph-based visual SLAM backend for how well it integrates with RGBD cameras. This task required set up of RealSense SDK and ROS wrapper, <strong>transformation</strong>, and tune the RTAB-Map for visual odometry, approximate sync, and depth to get  accurate live maps. Further tasks involved refining those maps through loop-closure detection.</p>
+            <p>An attempt on <strong>localization</strong> with RTAB-Map was made to perform 2D autonomous navigation on the occupancy grid obtained from pointcloud.</p>
+            <p>To perform <strong>wall segmentation</strong>, a RANSAC method of plane segmentation was used in both <strong>Open3D</strong> (Python) and <strong>PCL</strong> (C++). The last phase of internship also involved <strong>Isaac ROS Nvblox</strong> in Docker for mapping and semantic segmentation.</p>
           </span>
+          <ul class="card__skills">
+            <li>Simultaneous Localisation &amp; Mapping</li>
+            <li>Wall Segmentation</li>
+          </ul>
+          <div class="card__tools">
+            <img src="../assets/logos/rtabmap.png?v=1" alt="RTAB-Map" loading="lazy" />
+            <img src="../assets/logos/pcl.png?v=1" alt="Point Cloud Library" loading="lazy" />
+            <img src="../assets/logos/nvidia.svg?v=1" alt="Isaac ROS Nvblox" loading="lazy" />
+            <img src="../assets/logos/cpp.svg?v=1" alt="C++" loading="lazy" />
+            <img src="../assets/logos/python.svg?v=2" alt="Python" loading="lazy" />
+          </div>
         </div>
 
-        <div class="card" role="button" tabindex="0">
-          <span class="card__eyebrow">Jan 2024 — May 2024</span>
+        <div class="card card--preview" role="button" tabindex="0">
+          <span class="card__eyebrow">Jan 2024 To May 2024</span>
           <span class="card__title">Research Intern</span>
-          <span class="card__org"><span class="card__hl">Bio-Robotics &amp; Artificial Intelligence Laboratory</span></span>
-          <span class="card__media"></span>
-          <span class="card__detail"></span>
-          <span class="card__logo card__logo--empty" aria-hidden="true"></span>
-          <span class="card__desc">Novel underwater propulsion via an origami-based buoyancy regulator — design, print, CFD/FEA and MATLAB validation.</span>
-          <ul class="card__tags"><li>Creo</li><li>CFD</li><li>FEA</li><li>MATLAB</li></ul>
+          <span class="card__org"><span class="card__hl">BRAIn Laboratory</span> <span class="card__sep">·</span> <span class="card__place">Bihta, Bihar</span></span>
+          <span class="card__detail"><span class="imgloop imgloop--2">
+            <img src="../assets/BRAIn-LAB/team.jpeg" alt="Shuchi with her supervisor and a fellow researcher at the Bio-Robotics &amp; Artificial Intelligence Laboratory" loading="lazy" />
+            <img src="../assets/BRAIn-LAB/prof.jpeg" alt="Shuchi with her supervisor at the Bio-Robotics &amp; Artificial Intelligence Laboratory" loading="lazy" />
+            <img src="../assets/BRAIn-LAB/team.jpeg" alt="" aria-hidden="true" loading="lazy" />
+          </span></span>
+          <img class="card__logo" src="../assets/logos/BRAIn-Lab.png?v=1" alt="" aria-hidden="true" />
+          <span class="card__desc">Novel Approach to Underwater Propulsion Methods using an Origami-Based Buoyancy Regulator</span>
+          <ul class="card__tags"><li>Computer Aided Design (CAD)</li><li>Fabrication</li><li>Open Loop Control</li></ul>
           <span class="card__more">
-            <p>Explored a novel underwater propulsion concept built around an origami-based buoyancy regulator. Designed the mechanism in Creo and 3D-printed prototypes in TPU and PLA, then ran CFD and FEA in SolidWorks to characterise flow and structural response.</p>
-            <p>Validated stability, factor of safety and expected life cycle with a MATLAB model — work that fed into the ASME-IDETC publication.</p>
+            <p>Joint first author on a project developing an underwater robot able to hold and alter its depth almost silently, on a very little power. The purpose of robot is to inspect habitats or gather biological samples tend without disturbing the very environment they are meant to observe. The work set out to establish that a gentler alternative. developing a bio-inspired variable buyoancy regulation mechanism similar to aquatic creatures.</p>
+            <p>The contribution rimvolved turning the concept into a <strong>design</strong>, weighing candidate materials against the competing demands of <strong>flexibility</strong>, <strong>durability</strong> and <strong>water-tightness</strong> for shallow-water use, fabrication and assembling the prototype together with its onboard electronics, and running the laboratory experiments that characterised and calibrated its behaviour ahead of full-system testing.</p>
+            <p>The finished robot descended and ascended under its own control in controlled tests, establishing the approach as an energy-efficient route to depth regulation with reduced environmental impact. The work was published at the <strong>ASME IDETC-CIE 2024</strong> conference in Washington, USA.</p>
           </span>
+          <div class="card__profile">
+            <a class="profilebtn" href="https://doi.org/10.1115/DETC2024-143664" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/asme-logo.png" alt="ASME" />
+              <span>Publication</span>
+            </a>
+          </div>
+          <ul class="card__skills">
+            <li>Computer Aided Design (CAD)</li>
+            <li>Fabrication</li>
+            <li>Open Loop Control</li>
+          </ul>
+          <div class="card__tools">
+            <img src="../assets/logos/arduino.svg?v=1" alt="Arduino IDE" loading="lazy" />
+            <img src="../assets/logos/solidworks.svg?v=2" alt="SolidWorks" loading="lazy" />
+          </div>
         </div>
 
       </div>

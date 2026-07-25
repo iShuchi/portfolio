@@ -1536,6 +1536,63 @@ img { display: block; max-width: 100%; }
 }
 .card:hover .card__media img, .card:focus-visible .card__media img { transform: scale(1.04); }
 
+/* ---- Preview cards ----
+   No cover banner: the square detail photo doubles as a preview pinned to the right of
+   the card, and is still cloned into the modal's square figure when the card opens. */
+.card--preview {
+  /* The square sets how tall the card stands; the text keeps its own natural rhythm. */
+  --thumb: 249px;
+  position: relative;
+  min-height: calc(var(--thumb) + 3rem);
+  padding-right: calc(1.7rem + var(--thumb) + 1.8rem);   /* clear the photo */
+  align-content: center;          /* keep the text centred against the taller photo */
+  column-gap: 1.1rem;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "logo  eyebrow"
+    "logo  org"
+    "title title"
+    "desc  desc"
+    "tags  cue";
+}
+/* Logo leads the card, with the role and problem statement reading down from it. */
+.card--preview .card__logo {
+  position: static; grid-area: logo;
+  justify-self: start; align-self: center;
+  object-position: left center;
+  margin-bottom: .5rem;
+  /* Nudged off the header's centre line so it reads level with the place and duration
+     rather than sinking below them. */
+  transform: translateY(-.4rem);
+}
+/* The logo holds the left of the header, which stacks down the right-hand side:
+   duration first, then the company, then the place on its own line below it. */
+.card--preview .card__org {
+  justify-self: end; text-align: right; align-self: start;
+}
+.card--preview .card__org .card__hl,
+.card--preview .card__org .card__place { display: block; }
+/* The interpunct only separates the two when they share a line, as they do in the modal. */
+.card--preview .card__org .card__sep { display: none; }
+.card--preview .card__eyebrow {
+  justify-self: end; text-align: right; align-self: end;
+  white-space: nowrap;
+}
+/* Skills read as a continuation of the problem statement, so they sit right under it. */
+.card--preview .card__tags {
+  justify-self: start; justify-content: flex-start;
+  margin-top: .9rem;
+}
+/* Floated out of the grid so the photo's height never stretches the text rows apart. */
+.card--preview .card__detail {
+  display: block;
+  position: absolute; right: 1.7rem; top: 50%; transform: translateY(-50%);
+  width: var(--thumb); aspect-ratio: 1 / 1;
+  overflow: hidden; border-radius: 10px;
+  box-shadow: 0 12px 26px -20px rgba(0, 0, 0, .5);
+}
+.card--preview .card__detail > img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
 /* Header: duration pinned top-right, spanning the role + place rows. */
 .card:has(.card__media) .card__eyebrow {
   grid-area: eyebrow; justify-self: end; align-self: start;
@@ -1554,8 +1611,16 @@ img { display: block; max-width: 100%; }
 .card:has(.card__logo) { position: relative; }
 .card__logo {
   position: absolute; right: 1.7rem; bottom: 1.5rem;
-  height: 78px; width: auto; opacity: .95; pointer-events: none;
+  height: 78px; width: auto; max-width: 300px;
+  object-fit: contain; object-position: right bottom;
+  opacity: .95; pointer-events: none;
 }
+/* Long wordmarks (Delhivery, Sakar) read heavy at full size — scale them down a step. */
+.card__logo--sm { height: 52px; max-width: 200px; }
+/* On banner cards the description spans the full width, so it runs under the logo —
+   wide wordmarks reach further left than the tags do, so hold the text clear of them. */
+.card:has(.card__media):has(.card__logo) .card__desc { padding-right: 21rem; }
+.card:has(.card__media):has(.card__logo--sm) .card__desc { padding-right: 15rem; }
 /* Empty placeholder boxes for cards that don't have images yet. */
 .card__logo--empty { width: 200px; border-radius: 6px; }
 .card__media:not(:has(img)),
@@ -1566,7 +1631,10 @@ img { display: block; max-width: 100%; }
 }
 @media (max-width: 760px) {
   .card:has(.card__media) .card__tags { padding-right: 11.5rem; }
-  .card__logo { height: 46px; right: 1.1rem; bottom: 1.2rem; }
+  .card__logo { height: 46px; right: 1.1rem; bottom: 1.2rem; max-width: 170px; }
+  /* Short enough on phones that the logo only reaches the tags row, which already clears it. */
+  .card__logo--sm { height: 31px; max-width: 113px; }
+  .card:has(.card__logo) .card__desc { padding-right: 0; }
   .card__logo--empty { width: 120px; }
 }
 
@@ -1654,6 +1722,10 @@ img { display: block; max-width: 100%; }
   border-radius: 6px;                            /* subtle rounding */
   box-shadow: 0 14px 34px -22px rgba(0, 0, 0, .5);
 }
+/* A single detail photo fills the square frame on its own — no slideshow needed. */
+.expanded__figure > img {
+  width: 100%; height: 100%; display: block; object-fit: cover;
+}
 .imgloop {
   display: flex; width: 400%; height: 100%;
   animation: imgloop 8s infinite;
@@ -1667,6 +1739,14 @@ img { display: block; max-width: 100%; }
   25%, 45%   { transform: translateX(-25%); }     /* cabin */
   50%, 70%   { transform: translateX(-50%); }     /* with team */
   75%, 100%  { transform: translateX(-75%); }     /* intro (seamless wrap) */
+}
+/* Two-photo variant: two frames plus a repeat of the first, so the wrap is seamless. */
+.imgloop--2 { width: 300%; animation-name: imgloop2; animation-duration: 6s; }
+.imgloop--2 img { flex: 0 0 33.3333%; width: 33.3333%; }
+@keyframes imgloop2 {
+  0%, 26%    { transform: translateX(0); }             /* team */
+  33%, 60%   { transform: translateX(-33.3333%); }     /* with supervisor */
+  66%, 100%  { transform: translateX(-66.6667%); }     /* team (seamless wrap) */
 }
 @media (prefers-reduced-motion: reduce) {
   .imgloop { animation: none; }
@@ -1810,6 +1890,17 @@ body.modal-open { overflow: hidden; }
   }
   .card__tags, .card__cue { justify-self: start; }
   .card__tags { justify-content: flex-start; }
+  /* Too narrow to sit beside the text — drop the preview into the stack under the place. */
+  .card--preview {
+    min-height: 0; padding-right: 1.7rem;
+    grid-template-areas: "logo" "eyebrow" "title" "org" "thumb" "desc" "tags" "cue";
+  }
+  .card--preview .card__eyebrow,
+  .card--preview .card__org { justify-self: start; text-align: left; }
+  .card--preview .card__detail {
+    position: static; transform: none; grid-area: thumb;
+    width: 100%; max-width: 260px; margin: .5rem 0 .3rem;
+  }
 }
 @media (max-width: 820px) {
   /* Stack the description and the detail photo; cap the photo so it isn't oversized. */
