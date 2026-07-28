@@ -14,27 +14,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
+    /* Arriving back home from an inner page starts warm; script.js fades it to cool. */
     (function () {
-      var r = document.documentElement;
-      try { if (sessionStorage.getItem("themeWarm") === "1") r.classList.add("theme-warm"); } catch (e) {}
-      var reduced = false, shown = false;
-      try { reduced = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-      try { shown = sessionStorage.getItem("introShown") === "1"; } catch (e) {}
-      r.classList.add((location.hash || shown || reduced) ? "intro-skip" : "intro-lock");
+      try {
+        if (sessionStorage.getItem("themeWarm") === "1") document.documentElement.classList.add("theme-warm");
+      } catch (e) {}
     })();
   </script>
-  <noscript><style>.intro{display:none!important}</style></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=52" />
+  <link rel="stylesheet" href="css/styles.css?v=58" />
 </head>
 <body>
-
-<!------------------ Intro splash — plays once per session on the home page ----------------->
-  <div class="intro" id="intro" role="presentation">
-    <div class="intro__inner">
-      <p class="intro__text">WELCOME TO MY LIFE</p>
-      <div class="intro__bar"><span class="intro__bar-fill"></span></div>
-    </div>
-  </div>
 
 <!---------------------------Navigation Toolbar --------------------->
   <header class="nav" id="nav">
@@ -64,22 +53,52 @@
         <text x="0" y="0">Shuchi Saxena</text>
       </svg>
       <div class="hero__equations" aria-hidden="true">
-        <span style="top:5%;left:6%;transform:rotate(-5deg)">∇·u = 0</span>
-        <span style="top:12%;left:33%;transform:rotate(3deg)">ρ(∂u/∂t + u·∇u) = −∇p + μ∇²u + f</span>
-        <span style="top:21%;left:63%;transform:rotate(-3deg)">∂T/∂t + u·∇T = α∇²T</span>
-        <span style="top:27%;left:13%;transform:rotate(6deg)">ω = ∇×u</span>
-        <span style="top:35%;left:79%;transform:rotate(-2deg)">C = uΔt/Δx</span>
-        <span style="top:8%;left:75%;transform:rotate(4deg)">Re = ρuL/μ</span>
-        <span style="top:45%;left:21%;transform:rotate(-3deg)">bel(xₜ) = η · p(zₜ|xₜ) ∫ p(xₜ|uₜ, xₜ₋₁) bel(xₜ₋₁) dxₜ₋₁</span>
-        <span style="top:53%;left:47%;transform:rotate(2deg)">p(xₜ|z₁:ₜ) ∝ p(zₜ|xₜ) ∫ p(xₜ|xₜ₋₁,uₜ) p(xₜ₋₁|z₁:ₜ₋₁) dxₜ₋₁</span>
-        <span style="top:61%;left:6%;transform:rotate(-5deg)">Kₜ = Pₜ Hᵀ (H Pₜ Hᵀ + R)⁻¹</span>
-        <span style="top:69%;left:69%;transform:rotate(3deg)">xₜ = g(uₜ, xₜ₋₁) + εₜ</span>
-        <span style="top:77%;left:29%;transform:rotate(-4deg)">zₜ = h(xₜ) + δₜ</span>
-        <span style="top:85%;left:59%;transform:rotate(5deg)">Pₜ = (I − Kₜ Hₜ) Pₜ⁻</span>
-        <span style="top:92%;left:11%;transform:rotate(-2deg)">∂k/∂t + u·∇k = P − ε + ∇·((ν + νₜ/σₖ)∇k)</span>
-        <span style="top:40%;left:51%;transform:rotate(6deg)">μ(∇u + ∇uᵀ) = τ</span>
-        <span style="top:64%;left:82%;transform:rotate(-4deg)">∮ ρu·dA = 0</span>
-        <span style="top:88%;left:3%;transform:rotate(2deg)">p(x₀:ₜ|z₁:ₜ) ∝ p(x₀) ∏ p(xₖ|xₖ₋₁) p(zₖ|xₖ)</span>
+        <span style="top:2%;left:8%;transform:rotate(2deg)">∇²p = −ρ∇·(u·∇u)</span>
+        <span style="top:3%;left:25%;transform:rotate(-2deg)">∂k/∂t + u·∇k = P − ε + ∇·((ν + νₜ/σₖ)∇k)</span>
+        <span style="top:3%;left:68%;transform:rotate(-2deg)">J = ∂f/∂x</span>
+        <span style="top:4%;left:79%;transform:rotate(3deg)">ρ(∂u/∂t + u·∇u) = −∇p + μ∇²u + f</span>
+        <span style="top:4%;left:56%;transform:rotate(3deg)">Fr = u/√(gL)</span>
+        <span style="top:13%;left:63%;transform:rotate(-4deg)">∂ρ/∂t + ∇·(ρu) = 0</span>
+        <span style="top:14%;left:79%;transform:rotate(3deg)">v = ω × r</span>
+        <span style="top:14%;left:41%;transform:rotate(2deg)">minᵤ Σ (xₖᵀ Q xₖ + uₖᵀ R uₖ)</span>
+        <span style="top:15%;left:3%;transform:rotate(-2deg)">bel(xₜ) = η · p(zₜ|xₜ) ∫ p(xₜ|uₜ, xₜ₋₁) bel(xₜ₋₁) dxₜ₋₁</span>
+        <span style="top:15%;left:92%;transform:rotate(2deg)">Re = ρuL/μ</span>
+        <span style="top:22%;left:63%;transform:rotate(-2deg)">σ = Eε</span>
+        <span style="top:23%;left:73%;transform:rotate(4deg)">∇·u = 0</span>
+        <span style="top:24%;left:83%;transform:rotate(-4deg)">Kₜ = Pₜ Hᵀ (H Pₜ Hᵀ + R)⁻¹</span>
+        <span style="top:26%;left:1%;transform:rotate(-2deg)">μ(∇u + ∇uᵀ) = τ</span>
+        <span style="top:29%;left:21%;transform:rotate(2deg)">τ = μ(∂u/∂y)</span>
+        <span style="top:30%;left:53%;transform:rotate(4deg)">ℓ(θ) = Σ log p(zₖ | xₖ, θ)</span>
+        <span style="top:30%;left:33%;transform:rotate(4deg)">xₜ = g(uₜ, xₜ₋₁) + εₜ</span>
+        <span style="top:32%;left:73%;transform:rotate(-4deg)">Δv = aΔt</span>
+        <span style="top:35%;left:83%;transform:rotate(-4deg)">ξ̇ = J(q)⁻¹ ẋ</span>
+        <span style="top:40%;left:8%;transform:rotate(4deg)">J = Σ ‖xₖ − x̂ₖ‖² + Σ ‖zₖ − h(x̂ₖ)‖²</span>
+        <span style="top:42%;left:34%;transform:rotate(-3deg)">νₜ = C_μ k²/ε</span>
+        <span style="top:46%;left:54%;transform:rotate(3deg)">p(xₜ|z₁:ₜ) ∝ p(zₜ|xₜ) ∫ p(xₜ|xₜ₋₁,uₜ) p(xₜ₋₁|z₁:ₜ₋₁) dxₜ₋₁</span>
+        <span style="top:50%;left:93%;transform:rotate(-4deg)">C = uΔt/Δx</span>
+        <span style="top:51%;left:45%;transform:rotate(2deg)">Ma = u/c</span>
+        <span style="top:52%;left:16%;transform:rotate(-4deg)">P(m | x₁:ₜ, z₁:ₜ) = ∏ P(mᵢ | x₁:ₜ, z₁:ₜ)</span>
+        <span style="top:55%;left:3%;transform:rotate(-3deg)">e = x_d − x</span>
+        <span style="top:60%;left:49%;transform:rotate(-2deg)">l(mᵢ) = log(p/(1−p))</span>
+        <span style="top:62%;left:66%;transform:rotate(4deg)">u = −Kx</span>
+        <span style="top:63%;left:29%;transform:rotate(2deg)">Pₜ = (I − Kₜ Hₜ) Pₜ⁻</span>
+        <span style="top:64%;left:75%;transform:rotate(-4deg)">∇·(ρ u u) = −∇p + ∇·τ + ρg</span>
+        <span style="top:64%;left:4%;transform:rotate(-3deg)">∂T/∂t + u·∇T = α∇²T</span>
+        <span style="top:72%;left:36%;transform:rotate(3deg)">p(x₀:ₜ|z₁:ₜ) ∝ p(x₀) ∏ p(xₖ|xₖ₋₁) p(zₖ|xₖ)</span>
+        <span style="top:73%;left:24%;transform:rotate(4deg)">Pe = uL/α</span>
+        <span style="top:74%;left:2%;transform:rotate(3deg)">u(t) = Kₚe + Kᵢ∫e dt + K_d ė</span>
+        <span style="top:75%;left:71%;transform:rotate(4deg)">zₜ = h(xₜ) + δₜ</span>
+        <span style="top:76%;left:88%;transform:rotate(2deg)">∮ ρu·dA = 0</span>
+        <span style="top:82%;left:28%;transform:rotate(4deg)">λ = eig(A)</span>
+        <span style="top:85%;left:2%;transform:rotate(2deg)">y = Cx + Du</span>
+        <span style="top:87%;left:67%;transform:rotate(-3deg)">q̈ = M(q)⁻¹(τ − C(q,q̇)q̇ − g(q))</span>
+        <span style="top:88%;left:92%;transform:rotate(3deg)">ẋ = Ax + Bu</span>
+        <span style="top:88%;left:39%;transform:rotate(3deg)">∂L/∂q − d/dt(∂L/∂q̇) = 0</span>
+        <span style="top:90%;left:13%;transform:rotate(4deg)">Tᵇₐ = [R  p; 0  1]</span>
+        <span style="top:91%;left:58%;transform:rotate(3deg)">ω = ∇×u</span>
+        <span style="top:94%;left:3%;transform:rotate(-3deg)">ℒ = T − V</span>
+        <span style="top:94%;left:28%;transform:rotate(-4deg)">St = fL/u</span>
+        <span style="top:96%;left:80%;transform:rotate(-2deg)">F = ρgV</span>
       </div>
       <div class="hero__stage">
         <figure class="hero__media">
@@ -199,8 +218,12 @@
 
     <!-------------------------------Contact----------------------------------- -->
     <section class="contact" id="contact">
+      <!-- The tags carry a hidden branch each. Nobody guesses that on their own, so the
+           cue line says it, the pills that open are marked with a caret, and script.js
+           unfolds one by itself the first time the cluster scrolls into view.
+           The line sits *under* the tags — the trees open upward, into the space above. -->
       <ul class="skills-float" aria-label="Focus areas">
-        <li class="skill-node">Soft Robotics<span class="skill-tree" aria-hidden="true">
+        <li class="skill-node" role="button" tabindex="0" aria-expanded="false">Soft Robotics<span class="visually-hidden">: Mathematical Modelling, Structural Analysis, Two-Way FSI</span><span class="skill-tree" aria-hidden="true">
             <svg class="skill-tree__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
               <g class="skill-tree__edges">
                 <line x1="50" y1="94" x2="18" y2="44" />
@@ -212,7 +235,7 @@
             <span class="skill-tree__child" style="left:50%">Structural Analysis</span>
             <span class="skill-tree__child" style="left:82%">Two-Way FSI</span>
           </span></li>
-        <li class="skill-node">Computational Fluid Dynamics<span class="skill-tree" aria-hidden="true">
+        <li class="skill-node" role="button" tabindex="0" aria-expanded="false">Computational Fluid Dynamics<span class="visually-hidden">: Ansys Fluent, OpenFOAM</span><span class="skill-tree" aria-hidden="true">
             <svg class="skill-tree__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
               <g class="skill-tree__edges">
                 <line x1="50" y1="94" x2="30" y2="44" />
@@ -222,7 +245,7 @@
             <span class="skill-tree__child" style="left:30%">Ansys Fluent</span>
             <span class="skill-tree__child" style="left:70%">OpenFOAM</span>
           </span></li>
-        <li class="skill-node">Finite Element Analysis<span class="skill-tree" aria-hidden="true">
+        <li class="skill-node" role="button" tabindex="0" aria-expanded="false">Finite Element Analysis<span class="visually-hidden">: ANSYS Mechanical, OpenFOAM</span><span class="skill-tree" aria-hidden="true">
             <svg class="skill-tree__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
               <g class="skill-tree__edges">
                 <line x1="50" y1="94" x2="30" y2="44" />
@@ -232,7 +255,7 @@
             <span class="skill-tree__child" style="left:30%">ANSYS Mechanical</span>
             <span class="skill-tree__child" style="left:70%">OpenFOAM</span>
           </span></li>
-        <li class="skill-node skill-node--nav">Autonomous Navigation<span class="navtree" aria-hidden="true">
+        <li class="skill-node skill-node--nav" role="button" tabindex="0" aria-expanded="false">Autonomous Navigation<span class="visually-hidden">: Planners — Hybrid A*, Dijkstra, Route Graph; Controllers — Model Predictive Path Integral, Regulated Pure Pursuit, Model Predictive Control</span><span class="navtree" aria-hidden="true">
             <svg class="navtree__svg navtree__svg--a" viewBox="0 0 100 100" preserveAspectRatio="none">
               <line x1="50" y1="95" x2="28" y2="60" />
               <line x1="50" y1="95" x2="72" y2="60" />
@@ -254,7 +277,7 @@
             <span class="navtree__node navtree__node--leaf" style="left:76%">Regulated Pure Pursuit (RPP)</span>
             <span class="navtree__node navtree__node--leaf" style="left:92%">Model Predictive Control (MPC)</span>
           </span></li>
-        <li class="skill-node">Simultaneous Localisation and Mapping<span class="skill-tree" aria-hidden="true">
+        <li class="skill-node" role="button" tabindex="0" aria-expanded="false">Simultaneous Localisation and Mapping<span class="visually-hidden">: Bayesian Filter, RTAB-Map, ORB-SLAM</span><span class="skill-tree" aria-hidden="true">
             <svg class="skill-tree__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
               <g class="skill-tree__edges">
                 <line x1="50" y1="94" x2="18" y2="44" />
@@ -268,6 +291,15 @@
           </span></li>
         <li>Motion Planning</li>
       </ul>
+      <p class="skills-hint">
+        <svg class="skills-hint__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M12 21v-7M12 14 5.5 7.5M12 14l6.5-6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          <circle cx="12" cy="21.4" r="1.7" fill="currentColor" />
+          <circle cx="4.6" cy="6.6" r="2" fill="currentColor" />
+          <circle cx="19.4" cy="6.6" r="2" fill="currentColor" />
+        </svg>
+        Focus areas — <strong>hover or tap</strong> one to branch it open
+      </p>
       <h2 class="contact__title reveal">Programming which has something <br /><span class="contact__accent">to do with physics</span>.</h2>
       <div class="contact__links reveal">
         <a class="social" href="https://www.linkedin.com/in/shuchisaxena" target="_blank" rel="noopener">
@@ -293,6 +325,6 @@
 
   <button class="to-top" id="toTop" aria-label="Back to top">Back to top</button>
 
-  <script src="js/script.js?v=15"></script>
+  <script src="js/script.js?v=19"></script>
 </body>
 </html>

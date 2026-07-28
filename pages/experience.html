@@ -11,7 +11,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     (function () {
-      var r = document.documentElement, warm = false;
+      var r = document.documentElement, warm = false, seen = false;
+      /* Pre-paint, so the cards are never visible before the greeting has been typed.
+         The timer is a safety net: if script.js never runs, the page still opens. */
+      r.classList.add("tw-run");
+      /* The greeting types itself out once per visit. Come back to this page later in
+         the same session — page switches, back button — and it is already settled as
+         the page title, with no typing and no wait. A new tab plays it again. */
+      try { seen = sessionStorage.getItem("twSeen") === "1"; } catch (e) {}
+      if (seen) {
+        r.classList.add("tw-skip", "tw-lift", "tw-done", "tw-set");
+      } else {
+        try { sessionStorage.setItem("twSeen", "1"); } catch (e) {}
+        setTimeout(function () { r.classList.add("tw-lift", "tw-done", "tw-set"); }, 32000);
+      }
+
       try { warm = sessionStorage.getItem("themeWarm") === "1"; } catch (e) {}
       try { sessionStorage.setItem("themeWarm", "1"); } catch (e) {}
       if (warm || matchMedia("(prefers-reduced-motion: reduce)").matches) { r.classList.add("theme-warm"); return; }
@@ -26,7 +40,7 @@
       else go();
     })();
   </script>
-  <link rel="stylesheet" href="../css/styles.css?v=74" />
+  <link rel="stylesheet" href="../css/styles.css?v=87" />
 </head>
 <body>
 
@@ -50,6 +64,67 @@
   </div>
 
   <main id="top">
+    <!-- Typed greeting: fills the screen, holds, then glides up to sit as the page
+         title with the cards following it in. Types itself out once a session; after
+         that the page opens with it already sitting at the top. -->
+    <section class="tw" id="tw">
+      <!-- Same faint CFD + Bayesian-filter equations as the home page title frame;
+           they fade out as the greeting lifts. -->
+      <div class="hero__equations tw__equations" aria-hidden="true">
+        <span style="top:2%;left:8%;transform:rotate(2deg)">∇²p = −ρ∇·(u·∇u)</span>
+        <span style="top:3%;left:25%;transform:rotate(-2deg)">∂k/∂t + u·∇k = P − ε + ∇·((ν + νₜ/σₖ)∇k)</span>
+        <span style="top:3%;left:68%;transform:rotate(-2deg)">J = ∂f/∂x</span>
+        <span style="top:4%;left:79%;transform:rotate(3deg)">ρ(∂u/∂t + u·∇u) = −∇p + μ∇²u + f</span>
+        <span style="top:4%;left:56%;transform:rotate(3deg)">Fr = u/√(gL)</span>
+        <span style="top:13%;left:63%;transform:rotate(-4deg)">∂ρ/∂t + ∇·(ρu) = 0</span>
+        <span style="top:14%;left:79%;transform:rotate(3deg)">v = ω × r</span>
+        <span style="top:14%;left:41%;transform:rotate(2deg)">minᵤ Σ (xₖᵀ Q xₖ + uₖᵀ R uₖ)</span>
+        <span style="top:15%;left:3%;transform:rotate(-2deg)">bel(xₜ) = η · p(zₜ|xₜ) ∫ p(xₜ|uₜ, xₜ₋₁) bel(xₜ₋₁) dxₜ₋₁</span>
+        <span style="top:15%;left:92%;transform:rotate(2deg)">Re = ρuL/μ</span>
+        <span style="top:22%;left:63%;transform:rotate(-2deg)">σ = Eε</span>
+        <span style="top:23%;left:73%;transform:rotate(4deg)">∇·u = 0</span>
+        <span style="top:24%;left:83%;transform:rotate(-4deg)">Kₜ = Pₜ Hᵀ (H Pₜ Hᵀ + R)⁻¹</span>
+        <span style="top:26%;left:1%;transform:rotate(-2deg)">μ(∇u + ∇uᵀ) = τ</span>
+        <span style="top:29%;left:21%;transform:rotate(2deg)">τ = μ(∂u/∂y)</span>
+        <span style="top:30%;left:53%;transform:rotate(4deg)">ℓ(θ) = Σ log p(zₖ | xₖ, θ)</span>
+        <span style="top:30%;left:33%;transform:rotate(4deg)">xₜ = g(uₜ, xₜ₋₁) + εₜ</span>
+        <span style="top:32%;left:73%;transform:rotate(-4deg)">Δv = aΔt</span>
+        <span style="top:35%;left:83%;transform:rotate(-4deg)">ξ̇ = J(q)⁻¹ ẋ</span>
+        <span style="top:40%;left:8%;transform:rotate(4deg)">J = Σ ‖xₖ − x̂ₖ‖² + Σ ‖zₖ − h(x̂ₖ)‖²</span>
+        <span style="top:42%;left:34%;transform:rotate(-3deg)">νₜ = C_μ k²/ε</span>
+        <span style="top:46%;left:54%;transform:rotate(3deg)">p(xₜ|z₁:ₜ) ∝ p(zₜ|xₜ) ∫ p(xₜ|xₜ₋₁,uₜ) p(xₜ₋₁|z₁:ₜ₋₁) dxₜ₋₁</span>
+        <span style="top:50%;left:93%;transform:rotate(-4deg)">C = uΔt/Δx</span>
+        <span style="top:51%;left:45%;transform:rotate(2deg)">Ma = u/c</span>
+        <span style="top:52%;left:16%;transform:rotate(-4deg)">P(m | x₁:ₜ, z₁:ₜ) = ∏ P(mᵢ | x₁:ₜ, z₁:ₜ)</span>
+        <span style="top:55%;left:3%;transform:rotate(-3deg)">e = x_d − x</span>
+        <span style="top:60%;left:49%;transform:rotate(-2deg)">l(mᵢ) = log(p/(1−p))</span>
+        <span style="top:62%;left:66%;transform:rotate(4deg)">u = −Kx</span>
+        <span style="top:63%;left:29%;transform:rotate(2deg)">Pₜ = (I − Kₜ Hₜ) Pₜ⁻</span>
+        <span style="top:64%;left:75%;transform:rotate(-4deg)">∇·(ρ u u) = −∇p + ∇·τ + ρg</span>
+        <span style="top:64%;left:4%;transform:rotate(-3deg)">∂T/∂t + u·∇T = α∇²T</span>
+        <span style="top:72%;left:36%;transform:rotate(3deg)">p(x₀:ₜ|z₁:ₜ) ∝ p(x₀) ∏ p(xₖ|xₖ₋₁) p(zₖ|xₖ)</span>
+        <span style="top:73%;left:24%;transform:rotate(4deg)">Pe = uL/α</span>
+        <span style="top:74%;left:2%;transform:rotate(3deg)">u(t) = Kₚe + Kᵢ∫e dt + K_d ė</span>
+        <span style="top:75%;left:71%;transform:rotate(4deg)">zₜ = h(xₜ) + δₜ</span>
+        <span style="top:76%;left:88%;transform:rotate(2deg)">∮ ρu·dA = 0</span>
+        <span style="top:82%;left:28%;transform:rotate(4deg)">λ = eig(A)</span>
+        <span style="top:85%;left:2%;transform:rotate(2deg)">y = Cx + Du</span>
+        <span style="top:87%;left:67%;transform:rotate(-3deg)">q̈ = M(q)⁻¹(τ − C(q,q̇)q̇ − g(q))</span>
+        <span style="top:88%;left:92%;transform:rotate(3deg)">ẋ = Ax + Bu</span>
+        <span style="top:88%;left:39%;transform:rotate(3deg)">∂L/∂q − d/dt(∂L/∂q̇) = 0</span>
+        <span style="top:90%;left:13%;transform:rotate(4deg)">Tᵇₐ = [R  p; 0  1]</span>
+        <span style="top:91%;left:58%;transform:rotate(3deg)">ω = ∇×u</span>
+        <span style="top:94%;left:3%;transform:rotate(-3deg)">ℒ = T − V</span>
+        <span style="top:94%;left:28%;transform:rotate(-4deg)">St = fL/u</span>
+        <span style="top:96%;left:80%;transform:rotate(-2deg)">F = ρgV</span>
+      </div>
+      <div class="tw__stack">
+        <h1 class="tw__line" aria-label="Welcome to My Life"><span class="tw__text" id="twText" aria-hidden="true"></span><span class="tw__caret tw__caret--line" aria-hidden="true"></span></h1>
+        <!-- data-bold: phrases from the sentence to type in bold, separated by | -->
+        <p class="tw__summary" data-bold="December, 2023" aria-label="I'm into the field of robotics since the first semester of my college. All of this started when I went for an interview of team selection of ABU ROBOCON with no preparation and ranked at 3rd position. I discontinued robotics and pursued UI/UX passionately till the third semester until that one day in December, 2023 when I decided to start research in robotics once again and never looked back ever since then."><span class="tw__text" id="twSummary" aria-hidden="true"></span><span class="tw__caret tw__caret--sum" aria-hidden="true"></span></p>
+      </div>
+    </section>
+
     <section class="section">
       <!-- EDIT YOUR INTERNSHIPS HERE. Each .card expands on click. -->
       <div class="cardrow" aria-label="Experience — scroll horizontally, click a card to expand">
@@ -61,12 +136,24 @@
           <span class="card__media"></span>
           <span class="card__detail"></span>
           <img class="card__logo card__logo--sm" src="../assets/logos/delhivery.png?v=1" alt="" aria-hidden="true" />
-          <span class="card__desc">End-to-end autonomous navigation for battery-operated pallet trucks — a customised stack running at 0.076&nbsp;s latency.</span>
-          <ul class="card__tags"><li>MPPI</li><li>Nav2</li><li>SLAM</li><li>Route Planning</li></ul>
+          <span class="card__desc">End-To-End Autonomous Navigation for Battery-Operated Pallet Trucks (BOPTs)</span>
+          <ul class="card__tags"><li>Smac Hybrid A*</li><li>Route Server</li><li>Dynamic Edge Scoring</li><li>Regulated Pure Pursuit (RPP)</li><li>Bayesian Updated-Based Mapping Module</li></ul>
           <span class="card__more">
-            <p>Owned the full autonomy pipeline for battery-operated pallet trucks moving goods across warehouse floors. Trimmed the navigation stack's control loop to a <strong>0.076&nbsp;s</strong> latency and tuned a Model Predictive Path Integral (MPPI) controller for smooth, collision-free motion around dynamic obstacles.</p>
-            <p>Designed a dynamic edge-scoring algorithm that selects the best route through a warehouse route-graph in real time, and fused Bayesian occupancy-grid mapping with localisation for reliable pose estimation on repetitive, feature-poor aisles.</p>
+            <p>Developed autonomous navigation pipeline for battery-operated pallet trucks moving goods across warehouse floors. Adjusted the entire navigation stack's control loop to a <strong>0.076&nbsp;s</strong> latency. Tuned Regulated Pure Pursuit (RPP) controller for smooth, collision-free motion path following along the route choosen from the route graph based on cost optimality.</p>
+            <p>Designed a dynamic edge-scoring algorithm that selects the best route through a warehouse route-graph in real time based on autonomy requirements, and developed a custom Bayesian occupancy-grid mapping module integrated with existing localisation for reliable occupancy grid creation.</p>
           </span>
+          <ul class="card__skills">
+            <li>Smac Hybrid A*</li>
+            <li>Route Server</li>
+            <li>Dynamic Edge Scoring</li>
+            <li>Regulated Pure Pursuit (RPP)</li>
+            <li>Bayesian Updated-Based Mapping Module</li>
+          </ul>
+          <div class="card__tools">
+            <img src="../assets/logos/nav2.png?v=1" alt="Nav2" loading="lazy" />
+            <img src="../assets/logos/cpp.svg?v=1" alt="C++" loading="lazy" />
+            <img src="../assets/logos/python.svg?v=2" alt="Python" loading="lazy" />
+          </div>
         </div>
 
         <div class="card" role="button" tabindex="0">
@@ -218,8 +305,9 @@
     </div>
   </footer>
 
+  <button class="skip-intro" id="skipIntro" type="button" aria-label="Skip the typed intro">Skip intro</button>
   <button class="to-top" id="toTop" aria-label="Back to top">Back to top</button>
 
-  <script src="../js/script.js?v=17"></script>
+  <script src="../js/script.js?v=23"></script>
 </body>
 </html>

@@ -4,49 +4,213 @@
 (function () {
   "use strict";
 
-  /* ---- Intro splash (home page) ----
-     Frost the page for 2s while a bar fills, then — the instant the bar completes —
-     faintly fade the whole splash away and reveal the page. Whether it shows at all
-     was decided pre-paint in the page <head> (intro-skip vs intro-lock) so there's
-     no flash on repeat visits or deep links. */
+  /* ---- Typed greeting (Experience page) ----
+     Type the welcome line, then the summary underneath it, hold, then let the block
+     collapse so the line glides from the centre of the page to the top — shrinking a
+     little as it settles into being the page title, with the summary following it up
+     and staying under it — while the equation field fades out and the cards come in.
+     "Skip intro" jumps straight to the glide.
+     It runs once per visit: the page's <head> sets .tw-run pre-paint, and adds .tw-skip
+     with the settled classes if the greeting has already been typed this session. */
   (function () {
-    var intro = document.getElementById("intro");
-    if (!intro) return;                                   // not the home page
+    var typed = document.getElementById("twText");
+    if (!typed) return;                                   // not the Experience page
+    var summaryEl = document.getElementById("twSummary");
+    var skipBtn = document.getElementById("skipIntro");
     var root = document.documentElement;
-    if (root.classList.contains("intro-skip")) {          // marked skip before paint
-      if (intro.parentNode) intro.parentNode.removeChild(intro);
-      return;
-    }
-    try { sessionStorage.setItem("introShown", "1"); } catch (e) {}
+    /* Both sentences live in the markup, on the aria-label of the heading and of the
+       paragraph — edit them there and the typing follows. (Screen readers read those
+       labels; the typed spans are aria-hidden.) */
+    var labelOf = function (el, fallback) {
+      var owner = el && el.parentNode;
+      var text = owner && owner.getAttribute ? owner.getAttribute("aria-label") : "";
+      return (text || fallback).replace(/\s+/g, " ").trim();
+    };
+    var line = labelOf(typed, "Welcome to My Life");
+    var summary = labelOf(summaryEl, "");
 
-    var fill = intro.querySelector(".intro__bar-fill");
-    var revealed = false;
-
-    var reveal = function () {
-      if (revealed) return;
-      revealed = true;
-      intro.classList.add("is-done");                     // faint disappear + bar thickens
-      root.classList.remove("intro-lock");                // hand scrolling back
-      var remove = function () {
-        intro.classList.add("is-gone");
-        if (intro.parentNode) intro.parentNode.removeChild(intro);
-      };
-      intro.addEventListener("transitionend", function te(e) {
-        if (e.target === intro && e.propertyName === "opacity") {
-          intro.removeEventListener("transitionend", te);
-          remove();
+    /* Phrases to type in bold, listed on the paragraph's data-bold (| separated).
+       Ranges are resolved once, then each keystroke re-renders what has been typed
+       so far with <strong> around whichever part of a phrase is already out. */
+    var boldRanges = (function (el, text) {
+      var attr = el && el.getAttribute ? el.getAttribute("data-bold") : "";
+      if (!attr) return [];
+      var ranges = [];
+      attr.split("|").forEach(function (phrase) {
+        phrase = phrase.trim();
+        if (!phrase) return;
+        var at = text.indexOf(phrase);
+        while (at !== -1) {
+          ranges.push([at, at + phrase.length]);
+          at = text.indexOf(phrase, at + phrase.length);
         }
       });
-      window.setTimeout(remove, 1100);                    // fallback if transitionend misfires
+      return ranges.sort(function (a, b) { return a[0] - b[0]; });
+    })(summaryEl && summaryEl.parentNode, summary);
+
+    var escapeHtml = function (s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    };
+    // Render the first `count` characters, bolding the parts inside a range.
+    var render = function (el, text, count, ranges) {
+      if (!ranges.length) { el.textContent = text.slice(0, count); return; }
+      var html = "", at = 0;
+      ranges.forEach(function (r) {
+        if (at >= count) return;
+        html += escapeHtml(text.slice(at, Math.min(r[0], count)));
+        if (count > r[0]) html += "<strong>" + escapeHtml(text.slice(r[0], Math.min(r[1], count))) + "</strong>";
+        at = Math.max(at, Math.min(r[1], count));
+      });
+      if (at < count) html += escapeHtml(text.slice(at, count));
+      el.innerHTML = html;
     };
 
-    // Reveal exactly when the bar finishes filling.
-    if (fill) fill.addEventListener("transitionend", function (e) {
-      if (e.propertyName === "width") reveal();
-    });
-    window.setTimeout(reveal, 2300);                      // fallback in case the fill event is missed
+    /* Typed already, earlier in this session — the settled layout was set pre-paint, so
+       all that is left is to stand the finished sentences up in it. No typing, no wait. */
+    if (root.classList.contains("tw-skip")) {
+      typed.textContent = line;
+      if (summaryEl) render(summaryEl, summary, summary.length, boldRanges);
+      root.classList.add("tw-sum", "tw-lift", "tw-done", "tw-set");
+      return;
+    }
 
-    requestAnimationFrame(function () { intro.classList.add("is-filling"); });
+    var timer = null;                                     // the pending keystroke
+    var lifted = false;
+
+    var section = document.getElementById("tw");
+    var stack = section && section.querySelector(".tw__stack");
+
+    var lift = function () {
+      if (lifted) return;
+      lifted = true;
+      window.clearTimeout(timer);
+      if (skipBtn) skipBtn.classList.remove("is-visible");
+      // Glide to exactly the height the line + summary need, so nothing is clipped
+      // on the way down and nothing jumps when the block is handed back to the flow.
+      if (stack) section.style.height = Math.ceil(stack.getBoundingClientRect().height) + "px";
+      root.classList.add("tw-lift");                      // the line rises to the top
+      window.setTimeout(function () {
+        root.classList.add("tw-done");                    // cards follow it in
+      }, 620);
+      window.setTimeout(function () {
+        root.classList.add("tw-set");                     // glide over — height back to content
+        if (section) section.style.height = "";
+      }, 1300);
+    };
+
+    /* Skip: finish both lines instantly and go straight to the glide. */
+    var skip = function () {
+      if (lifted) return;
+      typed.textContent = line;
+      if (summaryEl) render(summaryEl, summary, summary.length, boldRanges);
+      root.classList.add("tw-sum");
+      lift();
+    };
+    if (skipBtn) skipBtn.addEventListener("click", skip);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      typed.textContent = line;
+      if (summaryEl) render(summaryEl, summary, summary.length, boldRanges);
+      root.classList.add("tw-lift", "tw-done", "tw-set");
+      return;
+    }
+
+    /* ---- Typewriter sound ----
+       Synthesised rather than loaded: a band-passed noise burst per keystroke, a
+       duller one for the space bar, and the carriage bell when a line finishes.
+       Browsers keep audio muted until the visitor interacts with the page, so the
+       context is unlocked on the first gesture we see — until then the typing is
+       simply silent. */
+    var sound = (function () {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      var noop = { key: function () {}, bell: function () {} };
+      if (!Ctx) return noop;
+      var ctx = null, master = null, noise = null, last = 0;
+
+      var ready = function () {
+        if (!ctx) {
+          try { ctx = new Ctx(); } catch (e) { return null; }
+          master = ctx.createGain();
+          master.gain.value = 0.55;
+          master.connect(ctx.destination);
+          var len = Math.floor(ctx.sampleRate * 0.2);
+          noise = ctx.createBuffer(1, len, ctx.sampleRate);
+          var data = noise.getChannelData(0);
+          for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          var unlock = function () { if (ctx.state === "suspended") ctx.resume().catch(function () {}); };
+          ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+            document.addEventListener(ev, unlock, { once: true, passive: true });
+          });
+        }
+        if (ctx.state === "suspended") { ctx.resume().catch(function () {}); return null; }
+        return ctx;
+      };
+
+      return {
+        key: function (ch) {
+          var c = ready();
+          if (!c) return;
+          var t = c.currentTime;
+          if (t - last < 0.04) return;                    // no machine-gun on fast runs
+          last = t;
+          var space = ch === " ";
+          var src = c.createBufferSource();
+          src.buffer = noise;
+          var bp = c.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.value = space ? 780 : 1750 + Math.random() * 850;
+          bp.Q.value = space ? 0.9 : 1.7;
+          var g = c.createGain();
+          var peak = space ? 0.17 : 0.09 + Math.random() * 0.05;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(peak, t + 0.002);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + (space ? 0.055 : 0.032));
+          src.connect(bp); bp.connect(g); g.connect(master);
+          src.start(t); src.stop(t + 0.1);
+        },
+        bell: function () {
+          var c = ready();
+          if (!c) return;
+          var t = c.currentTime;
+          var osc = c.createOscillator();
+          osc.type = "sine";
+          osc.frequency.value = 1760;
+          var g = c.createGain();
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.08, t + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+          osc.connect(g); g.connect(master);
+          osc.start(t); osc.stop(t + 0.6);
+        }
+      };
+    })();
+
+    var typeInto = function (el, text, base, jitter, done, ranges) {
+      var i = 0;
+      var step = function () {
+        if (lifted) return;                               // skipped out from under us
+        var ch = text.charAt(i);
+        render(el, text, ++i, ranges || []);
+        sound.key(ch);
+        if (i < text.length) timer = window.setTimeout(step, base + Math.random() * jitter);
+        else timer = window.setTimeout(done, 0);
+      };
+      step();
+    };
+
+    if (skipBtn) skipBtn.classList.add("is-visible");
+    timer = window.setTimeout(function () {               // a beat before the first key
+      typeInto(typed, line, 62, 55, function () {
+        sound.bell();                                     // carriage return
+        if (!summaryEl || !summary) { timer = window.setTimeout(lift, 2000); return; }
+        timer = window.setTimeout(function () {
+          root.classList.add("tw-sum");                   // caret hands over to the summary
+          typeInto(summaryEl, summary, 22, 30, function () {
+            timer = window.setTimeout(lift, 1800);        // hold both finished lines
+          }, boldRanges);
+        }, 620);
+      });
+    }, 340);
   })();
 
   (function () {
@@ -192,25 +356,74 @@
       });
     };
 
+    var setOpen = function (node, on) {
+      node.classList.toggle("is-open", on);
+      node.setAttribute("aria-expanded", String(on));
+    };
     var closeAllTrees = function () {
-      skillNodes.forEach(function (n) { n.classList.remove("is-open"); });
+      skillNodes.forEach(function (n) { setOpen(n, false); });
+    };
+    var openTree = function (node) {
+      closeAllTrees();                   // never leave another tree open
+      setOpen(node, true);
+      shoveAround(node);
+    };
+    var closeTree = function (node) {
+      setOpen(node, false);
+      clearShoves();
     };
 
+    var demoTimer = null;
+    var stopDemo = function () { window.clearTimeout(demoTimer); demoTimer = null; };
+    // Touch has no hover: there, a tap opens and a second tap (or a tap outside) closes.
+    var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
     skillNodes.forEach(function (node) {
-      var open = function () {
-        closeAllTrees();                 // never leave another tree open
-        node.classList.add("is-open");
-        shoveAround(node);
+      var open = function () { stopDemo(); openTree(node); };
+      var close = function () { closeTree(node); };
+      var toggle = function () {
+        stopDemo();
+        if (node.classList.contains("is-open")) close(); else openTree(node);
       };
-      var close = function () {
-        node.classList.remove("is-open");
-        clearShoves();
-      };
-      node.addEventListener("mouseenter", open);
-      node.addEventListener("focusin", open);
-      node.addEventListener("mouseleave", close);
+      if (canHover) {
+        node.addEventListener("mouseenter", open);
+        node.addEventListener("mouseleave", close);
+        node.addEventListener("focusin", open);   // tabbing through opens, as hovering does
+        node.addEventListener("click", open);     // a click on an open tree keeps it open
+      } else {
+        node.addEventListener("click", toggle);
+      }
       node.addEventListener("focusout", close);
+      node.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+      });
     });
+    document.addEventListener("click", function (e) {      // tap anywhere else closes
+      if (!skillsFloat.contains(e.target)) { stopDemo(); closeAllTrees(); clearShoves(); }
+    });
+
+    /* Nobody hovers a tag that doesn't look like it does anything. The first time the
+       cluster scrolls into view, one tree unfolds on its own and folds back — after
+       that the caret on each tag is enough. Once a session, and any interaction with
+       the cluster cancels it. */
+    (function () {
+      var seen = false;
+      try { seen = sessionStorage.getItem("skillDemo") === "1"; } catch (e) {}
+      if (seen || !skillNodes.length || !("IntersectionObserver" in window)) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (en) { return en.isIntersecting; })) return;
+        io.disconnect();
+        try { sessionStorage.setItem("skillDemo", "1"); } catch (e) {}
+        demoTimer = window.setTimeout(function () {
+          if (skillsFloat.querySelector(".skill-node.is-open")) return;   // already exploring
+          openTree(skillNodes[0]);
+          demoTimer = window.setTimeout(function () { closeTree(skillNodes[0]); }, 2600);
+        }, 700);
+      }, { threshold: 0.55 });
+      io.observe(skillsFloat);
+    })();
   }
 
   /* ---- Reveal on scroll ---- */

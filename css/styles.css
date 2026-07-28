@@ -379,13 +379,13 @@ img { display: block; max-width: 100%; }
   font-size: clamp(.72rem, 1.5vw, 1.05rem);
   line-height: 1.25;
   white-space: nowrap;
-  color: color-mix(in srgb, var(--ink) 11%, transparent);
+  color: color-mix(in srgb, var(--ink) 15.2%, transparent);
 }
 .hero__equations span {
   position: absolute;
   transform-origin: left center;
 }
-.hero__equations span:nth-child(even) { color: color-mix(in srgb, var(--ink) 8.4%, transparent); }
+.hero__equations span:nth-child(even) { color: color-mix(in srgb, var(--ink) 11.6%, transparent); }
 .pcard__inner {
   position: relative;
   width: 100%;
@@ -660,6 +660,129 @@ img { display: block; max-width: 100%; }
 }
 
 /* ============================================================
+   Typed greeting (Experience page)
+   Fills the screen — equation field behind it, as on the home page title —
+   while the welcome line and then the summary type themselves out, holds on
+   the finished sentences, then the block collapses: the line glides from the
+   middle of the page up to the top and shrinks a little to sit there as the
+   page's title, the summary and the equations fade out with the splash, and
+   the cards follow in. Keyed on <html> so the cards can be hidden from
+   the very first paint (.tw-run is set in the page's <head>).
+   ============================================================ */
+.tw { display: none; }                    /* no JS: skip the greeting entirely */
+
+:root.tw-run .tw {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  height: calc(100svh - 5.5rem);          /* the sticky nav takes the rest */
+  overflow: hidden;
+  transition: height 1.2s cubic-bezier(.4, 0, .2, 1);
+}
+/* Collapsed, the block still carries the summary under the line. script.js measures
+   the settled stack and glides to that exact height (inline style); this clamp is the
+   no-JS fallback. Once the glide is over, .tw-set hands the height back to the
+   content so a reflow can never clip a line. */
+:root.tw-lift .tw { height: clamp(9rem, 12.5vw, 11.5rem); }
+:root.tw-set .tw { height: auto; }
+/* Settled, the line reads as the page title — so the cards sit close under it. */
+:root.tw-run .section { padding-top: clamp(.75rem, 2.4vw, 2rem); }
+
+.tw__stack {
+  position: relative;
+  z-index: 1;                             /* over the equation field */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2.6vw, 1.9rem);
+  width: 100%;
+}
+
+/* The home page's equation field, borrowed for the greeting frame. It sits behind
+   the text (rather than behind the page, as .hero__equations does) and fades out
+   once the line lifts. */
+.tw__equations {
+  z-index: 0;
+  transition: opacity .55s ease;
+}
+:root.tw-lift .tw__equations { opacity: 0; }
+
+.tw__line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 5.6vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: transform 1.2s cubic-bezier(.4, 0, .2, 1);
+}
+/* Settled at the top it is a page title, not a splash — so it loses a little size. */
+:root.tw-lift .tw__line { transform: scale(.78); }
+
+.tw__summary {
+  /* Reaches past the section padding to near the full viewport, and its type scales
+     with the viewport too — so the character count per line, and with it the shape of
+     the paragraph, holds steady instead of reflowing with the window. It rides up with
+     the line on the lift and stays there, just under it. */
+  width: min(86vw, 1382px);
+  max-width: none;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(.73rem, .95vw, 1.09rem);
+  line-height: 1.75;
+  text-align: center;
+  color: var(--ink-soft);
+}
+/* Phrases listed in the paragraph's data-bold come out emphasised as they type. */
+.tw__summary strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+.tw__caret {
+  display: inline-block;
+  width: .055em;
+  height: .9em;
+  margin-left: .07em;
+  vertical-align: -.08em;
+  background: var(--accent-ink);
+  animation: tw-blink 1.05s steps(1, end) infinite;
+}
+@keyframes tw-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+/* One caret between the two lines: it hands over when the summary starts typing. */
+.tw__caret--sum { display: none; }
+:root.tw-sum .tw__caret--line { display: none; }
+:root.tw-sum .tw__caret--sum { display: inline-block; }
+/* Once the line starts moving, the caret has done its job. */
+:root.tw-lift .tw__caret { animation: none; opacity: 0; transition: opacity .45s ease; }
+
+/* The cards wait offstage until the greeting has settled. */
+:root.tw-run .cardrow {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .85s ease, transform .85s cubic-bezier(.16, 1, .3, 1);
+}
+:root.tw-done .cardrow { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root.tw-run .tw { transition: none; }
+  .tw__caret { animation: none; }
+  .tw__line, .tw__summary, .tw__equations { transition: none; }
+  :root.tw-run .cardrow { transition: none; }
+  /* No typing here, so nothing lifts: the greeting simply stands as a static
+     header — full sentence included — with the cards underneath it. */
+  :root.tw-run .tw { height: auto; padding-block: clamp(2rem, 6vw, 4rem); }
+  :root.tw-lift .tw { height: auto; }
+  :root.tw-lift .tw__line { transform: none; }
+  :root.tw-lift .tw__equations { opacity: 1; }
+}
+
+/* ============================================================
    SECTIONS (shared)
    ============================================================ */
 .section {
@@ -823,6 +946,37 @@ img { display: block; max-width: 100%; }
 /* ============================================================
    CONTACT
    ============================================================ */
+/* One line of instruction under the tag cluster — the branches inside the tags are
+   invisible until you touch one, so the page has to say they are there. It sits below
+   because the trees open upward, over the space above the tags. */
+.skills-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin: 0 auto clamp(1.75rem, 4vw, 3rem);
+  font-family: var(--font-display);
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.skills-hint strong { font-weight: 600; color: var(--accent-ink); }
+.skills-hint__icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  color: var(--accent);
+  animation: hint-branch 3.4s ease-in-out infinite;
+}
+/* the little tree "grows" on the beat, so the eye lands on the sentence */
+@keyframes hint-branch {
+  0%, 62%, 100% { transform: scale(1); }
+  72%           { transform: scale(1.18) rotate(-4deg); }
+  82%           { transform: scale(1); }
+}
+
 /* Floating focus-area tags that hover above the contact title */
 .skills-float {
   list-style: none;
@@ -831,7 +985,7 @@ img { display: block; max-width: 100%; }
   justify-content: center;
   gap: .6rem .8rem;
   max-width: 780px;
-  margin: 0 auto clamp(1.75rem, 4vw, 3rem);
+  margin: 0 auto .8rem;     /* the cue line follows, then the title */
 }
 .skills-float li {
   font-family: var(--font-display);
@@ -844,7 +998,8 @@ img { display: block; max-width: 100%; }
   background: color-mix(in srgb, var(--bg) 65%, transparent);
   animation: float-bob 4s ease-in-out infinite;
   transition: color .25s ease, border-color .25s ease, transform .25s ease,
-              opacity .25s ease, filter .25s ease;
+              opacity .25s ease, filter .25s ease, background-color .25s ease,
+              box-shadow .25s ease;
   will-change: transform;
 }
 .skills-float li:nth-child(2n) { animation-duration: 4.7s; animation-delay: .3s; }
@@ -860,8 +1015,68 @@ img { display: block; max-width: 100%; }
   50%      { translate: 0 -6px; }
 }
 
-/* Soft Robotics → sub-topics revealed as a small teal-linked graph on hover */
-.skill-node { position: relative; }
+/* Soft Robotics → sub-topics revealed as a small teal-linked graph on hover.
+   A tag that carries a branch has to look different from one that doesn't: it is
+   tinted in the accent, carries a caret pointing up into the space the tree opens
+   into, and sends out a quiet ring every few seconds so it reads as live. */
+.skills-float .skill-node {                                 /* over the plain-tag rules above */
+  position: relative;
+  cursor: pointer;
+  padding-right: 1.8rem;                                    /* room for the caret */
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+}
+.skill-node::after {                                        /* caret: opens upward */
+  content: "";
+  position: absolute;
+  right: .72rem;
+  top: 50%;
+  width: .34rem;
+  height: .34rem;
+  border-left: 1.6px solid var(--accent-ink);
+  border-top: 1.6px solid var(--accent-ink);
+  transform: translateY(-20%) rotate(45deg);
+  transition: transform .3s cubic-bezier(.2, .85, .25, 1.15), border-color .25s ease;
+}
+.skill-node::before {                                       /* the ring */
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--accent);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  animation: skill-ping 5.5s ease-out infinite;
+}
+.skill-node:nth-of-type(2)::before { animation-delay: .45s; }
+.skill-node:nth-of-type(3)::before { animation-delay: .9s; }
+.skill-node:nth-of-type(4)::before { animation-delay: 1.35s; }
+.skill-node:nth-of-type(5)::before { animation-delay: 1.8s; }
+@keyframes skill-ping {
+  0%, 72%, 100% { opacity: 0; transform: scale(1); }
+  80%           { opacity: .6;  transform: scale(1); }
+  93%           { opacity: 0;   transform: scale(1.22); }
+}
+.skills-float .skill-node:hover,
+.skills-float .skill-node:focus-visible,
+.skills-float .skill-node.is-open {
+  background: color-mix(in srgb, var(--accent) 24%, var(--bg));
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--accent-ink) 55%, transparent);
+}
+.skill-node:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+/* open: the caret flips down, the ring stops — the tree itself is the signal now */
+.skill-node.is-open::after { transform: translateY(-55%) rotate(225deg); }
+.skill-node:hover::before, .skill-node:focus-visible::before, .skill-node.is-open::before {
+  animation: none;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills-hint__icon, .skill-node::before { animation: none; }
+  .skill-node::after { transition: none; }
+}
+
 .skill-node.is-open, .skill-node.is-open { z-index: 10; }   /* graph above the empty area, not the tags */
 .skill-tree {
   position: absolute;
@@ -1075,7 +1290,8 @@ img { display: block; max-width: 100%; }
 .footer__tag { color: var(--ink-soft); }
 
 /* Floating back-to-top — pinned bottom-right, fades in once scrolled */
-.to-top {
+.to-top,
+.skip-intro {
   position: fixed;
   right: clamp(1rem, 3vw, 2rem);
   bottom: clamp(1rem, 3vw, 2rem);
@@ -1101,13 +1317,24 @@ img { display: block; max-width: 100%; }
   transition: opacity .3s ease, transform .3s cubic-bezier(.2, .7, .2, 1), color .25s ease,
               background .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
-.to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
-.to-top:hover {
+.to-top.is-visible,
+.skip-intro.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover,
+.skip-intro:hover {
   color: var(--bg);
   background: var(--ink);
   border-color: var(--ink);
   transform: translateY(-3px);
   box-shadow: 0 16px 32px -14px color-mix(in srgb, var(--ink) 65%, transparent);
+}
+/* Same pill, same corner as Back to top: jumps the typing straight to the slide-up.
+   The two can only coexist if the visitor scrolls during the intro, so Back to top
+   steps up a row for as long as the greeting is still typing. */
+:root.tw-run:not(.tw-lift) .to-top { bottom: calc(clamp(1rem, 3vw, 2rem) + 3.35rem); }
+.skip-intro::after {
+  content: "\203A\203A";                  /* » — fast-forward */
+  margin-left: .5rem;
+  letter-spacing: 0;
 }
 
 /* ============================================================
@@ -1380,81 +1607,6 @@ img { display: block; max-width: 100%; }
 }
 
 /* ============================================================
-   Intro splash — "Welcome…" screen shown once per session on the
-   home page. The page behind is frosted (backdrop blur); a bar fills
-   for 2s, then the whole splash faintly fades away — the bar thickening
-   as it goes — the instant the bar completes.
-   ============================================================ */
-:root.intro-skip .intro { display: none; }   /* decided pre-paint: don't show */
-:root.intro-lock { overflow: hidden; }        /* freeze scroll while the splash is up */
-
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(234, 239, 239, .42);        /* faint veil for legibility — not a solid fill */
-  -webkit-backdrop-filter: blur(50px);
-  backdrop-filter: blur(50px);                 /* frosted home page behind, strength 50 */
-  transition: opacity .7s ease,
-              -webkit-backdrop-filter .7s ease,
-              backdrop-filter .7s ease;
-  will-change: opacity;
-}
-.intro__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.7rem;
-  padding: 0 1.5rem;
-  text-align: center;
-}
-.intro__text {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.05rem, 3.4vw, 1.9rem);
-  letter-spacing: .015em;
-  opacity: 0;
-  transform: translateY(8px);
-  animation: intro-text-in .8s ease forwards;
-}
-@keyframes intro-text-in { to { opacity: 1; transform: none; } }
-
-.intro__bar {
-  width: min(340px, 70vw);
-  height: 6px;                                 /* thick, rounded track */
-  background: rgba(37, 52, 63, .14);
-  border-radius: 999px;
-  overflow: hidden;
-  transition: transform .6s ease;
-}
-.intro__bar-fill {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: var(--accent);                   /* teal, matching the cool home theme */
-  border-radius: inherit;
-}
-.intro.is-filling .intro__bar-fill { width: 100%; transition: width 2s linear; }
-
-/* Faint disappear: the veil + frost fade out and the bar thickens as it goes. */
-.intro.is-done {
-  opacity: 0;
-  -webkit-backdrop-filter: blur(0);
-  backdrop-filter: blur(0);
-  pointer-events: none;
-}
-.intro.is-done .intro__bar { transform: scaleY(2); }
-.intro.is-gone { display: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .intro { display: none; }
-}
-
-/* ============================================================
    Interactive horizontal cards + click-to-expand modal
    (Experience & Projects pages)
    ============================================================ */
@@ -1604,7 +1756,8 @@ img { display: block; max-width: 100%; }
    clear of the logo that sits in the blank space to their right. */
 .card:has(.card__media) .card__tags {
   justify-self: start; justify-content: flex-start;
-  margin-top: 1rem; padding-right: 21rem;
+  margin-top: 1.9rem;               /* breathing room under the problem statement */
+  padding-right: 21rem;
 }
 
 /* Institute logo in the bottom-right blank space, beside the skills. */
