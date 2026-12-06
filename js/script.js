@@ -569,4 +569,89 @@
       if (e.key === "Escape" && cardModal.classList.contains("is-open")) closeCard();
     });
   }
+
+  /* ---- Home timeline: one card at a time ----
+     Experience cards show above the line, achievements below it. Between two cards the
+     current one fades out; if the next one lives on the other side, the line slides
+     (down for experience, up for achievements) before the new card fades in.
+     Hovering or focusing the visible card pauses the cycle; clicking a dot jumps to that card. */
+  var xpRoot = document.querySelector(".xp");
+  var xpStages = Array.prototype.slice.call(document.querySelectorAll(".xp__stage"));
+  if (xpRoot && xpStages.length) {
+    var xpCards = Array.prototype.slice.call(document.querySelectorAll(".xp__stage .xpc"))
+      .sort(function (a, b) { return (+a.getAttribute("data-i")) - (+b.getAttribute("data-i")); });
+    var xpItems = Array.prototype.slice.call(document.querySelectorAll(".xp__line .xp__item"));
+    var xpTicks = Array.prototype.slice.call(document.querySelectorAll(".xp__ticks li"));
+    var HOLD = 4200;            // how long a card stays up
+    var FADE = 480;             // card fade-out before anything moves
+    var SLIDE = 720;            // the line sliding to the other side (matches the CSS transition)
+    var current = -1, holdTimer = null, swapTimer = null, paused = false;
+
+    var isAch = function (n) { return n >= 0 && xpCards[n].classList.contains("xpc--ach"); };
+
+    var setActive = function (n) {
+      xpCards.forEach(function (card, k) {
+        var on = k === n;
+        card.classList.toggle("is-active", on);
+        card.setAttribute("aria-hidden", on ? "false" : "true");
+        var link = card.querySelector("a");
+        if (link) link.tabIndex = on ? 0 : -1;
+      });
+      xpItems.forEach(function (item, k) {
+        item.classList.toggle("is-active", k === n);
+        var dot = item.querySelector(".xp__dot");
+        if (dot) dot.setAttribute("aria-pressed", k === n ? "true" : "false");
+      });
+      xpTicks.forEach(function (tick, k) { tick.classList.toggle("is-active", k === n); });
+    };
+
+    var advance = function () {
+      if (paused || document.hidden) { holdTimer = window.setTimeout(advance, 600); return; }
+      go(current + 1);
+    };
+    var show = function (n) {
+      setActive(n);
+      window.clearTimeout(holdTimer);
+      holdTimer = window.setTimeout(advance, HOLD);    // each card gets its full time on screen
+    };
+
+    var go = function (n) {
+      n = (n + xpCards.length) % xpCards.length;
+      window.clearTimeout(swapTimer);
+      window.clearTimeout(holdTimer);
+      current = n;
+      setActive(-1);                                    // fade the current card out
+      swapTimer = window.setTimeout(function () {
+        var ach = isAch(n);
+        if (ach === xpRoot.classList.contains("xp--ach")) { show(n); return; }
+        xpRoot.classList.toggle("xp--ach", ach);        // slide the line to make room
+        swapTimer = window.setTimeout(function () { show(n); }, SLIDE);
+      }, FADE);
+    };
+
+    // The first card is already up in the markup (so it shows even without JS) — adopt it.
+    current = 0;
+    xpRoot.classList.toggle("xp--ach", isAch(0));
+    setActive(0);
+    holdTimer = window.setTimeout(advance, HOLD + 1200); // a little longer: it arrives with the page
+
+    // Pause only while the pointer (or keyboard focus) is on the card that's showing —
+    // not anywhere over the stages, which cover big empty areas around the line.
+    xpCards.forEach(function (card) {
+      var box = card.querySelector(".xpc__card") || card;
+      box.addEventListener("mouseenter", function () { if (card.classList.contains("is-active")) paused = true; });
+      box.addEventListener("mouseleave", function () { paused = false; });
+      box.addEventListener("focusin", function () { paused = true; });
+      box.addEventListener("focusout", function () { paused = false; });
+    });
+
+    xpItems.forEach(function (item, k) {
+      var dot = item.querySelector(".xp__dot");
+      if (!dot) return;
+      dot.addEventListener("click", function () {
+        if (k === current) return;
+        go(k);
+      });
+    });
+  }
 })();
